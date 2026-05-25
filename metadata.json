@@ -1,0 +1,5 @@
+{
+  "name": "CafeDev",
+  "description": "A comprehensive cafe management system with multi-language support (English & Khmer), customer menu, admin dashboard, staff portal, and inventory management.",
+  "requestFramePermissions": []
+}
