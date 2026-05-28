@@ -494,10 +494,10 @@ export default function LoginPage() {
                     </div>
                     Google
                   </button>
-                  <button className="flex items-center justify-center gap-3 py-3.5 border border-border rounded-2xl hover:bg-muted font-bold text-[11px] uppercase tracking-widest text-card-foreground transition-all hover:border-muted-foreground/20">
+                  {/* <button className="flex items-center justify-center gap-3 py-3.5 border border-border rounded-2xl hover:bg-muted font-bold text-[11px] uppercase tracking-widest text-card-foreground transition-all hover:border-muted-foreground/20">
                     <AppleIcon />
                     Apple
-                  </button>
+                  </button> */}
                 </div>
 
                 <div className="mt-12 text-center text-xs text-muted-foreground font-medium">
