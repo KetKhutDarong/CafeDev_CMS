@@ -438,14 +438,14 @@ export default function CustomerMenu() {
       <AnimatePresence>
         {isSidebarOpen && (
           <>
-            <motion.div
+            <motion.div 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsSidebarOpen(false)}
               className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[60] lg:hidden"
             />
-            <motion.aside
+            <motion.aside 
               initial={{ x: -300 }}
               animate={{ x: 0 }}
               exit={{ x: -300 }}
@@ -454,36 +454,25 @@ export default function CustomerMenu() {
             >
               <div className="p-6 flex items-center justify-between border-b border-border">
                 <div className="flex items-center gap-3">
-                  <div className="w-15 h-15 bg-white rounded-xl flex items-center justify-center overflow-hidden shadow-sm">
-                    <img
-                      src="/cafedev_logo.png"
-                      alt="Logo"
-                      className="w-10 h-10 object-contain"
-                    />
+                  <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center overflow-hidden shadow-sm">
+                    <img src="/cafedev_logo.png" alt="Logo" className="w-8 h-8 object-contain" />
                   </div>
-                  <h1 className="font-display font-bold text-xl tracking-tight text-card-foreground">
-                    {t("common.appName")}
-                  </h1>
+                  <h1 className="font-display font-bold text-xl tracking-tight text-card-foreground">{t('common.appName')}</h1>
                 </div>
-                <button
-                  onClick={() => setIsSidebarOpen(false)}
-                  className="p-2 hover:bg-accent/50 rounded-full"
-                >
+                <button onClick={() => setIsSidebarOpen(false)} className="p-2 hover:bg-accent/50 rounded-full">
                   <X size={20} className="text-muted-foreground" />
                 </button>
               </div>
               <nav className="flex-1 px-4 py-6 space-y-2">
-                <p className="px-4 text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-4">
-                  {t("menu.categories")}
-                </p>
+                <p className="px-4 text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-4">{t('menu.categories')}</p>
                 {[
-                  { id: "all", name: t("menu.all"), icon: Coffee },
-                  { id: "Coffee", name: t("menu.coffee"), icon: Coffee },
-                  { id: "Tea", name: t("menu.tea"), icon: Leaf },
-                  { id: "Smoothie", name: t("menu.smoothie"), icon: IceCream },
-                  { id: "Bakery", name: t("menu.bakery"), icon: Croissant },
-                  { id: "Savory", name: t("menu.savory"), icon: Sandwich },
-                ].map((cat) => (
+                  { id: 'all', name: t('menu.all'), icon: Coffee },
+                  { id: 'Coffee', name: t('menu.coffee'), icon: Coffee },
+                  { id: 'Tea', name: t('menu.tea'), icon: Leaf },
+                  { id: 'Smoothie', name: t('menu.smoothie'), icon: IceCream },
+                  { id: 'Bakery', name: t('menu.bakery'), icon: Croissant },
+                  { id: 'Savory', name: t('menu.savory'), icon: Sandwich },
+                ].map(cat => (
                   <button
                     key={`mobile-sidebar-cat-${cat.id}`}
                     onClick={() => {
@@ -492,9 +481,9 @@ export default function CustomerMenu() {
                     }}
                     className={cn(
                       "w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200",
-                      activeCategory === cat.id
-                        ? "bg-primary text-primary-foreground font-semibold"
-                        : "text-muted-foreground hover:bg-accent/50",
+                      activeCategory === cat.id 
+                        ? "bg-primary text-primary-foreground font-semibold" 
+                        : "text-muted-foreground hover:bg-accent/50"
                     )}
                   >
                     <cat.icon size={20} />
@@ -503,36 +492,26 @@ export default function CustomerMenu() {
                 ))}
               </nav>
               <div className="p-6 border-t border-border flex flex-col gap-3">
-                <button
-                  onClick={() =>
-                    setTheme(theme === "light" ? "dark" : "light", "customer")
-                  }
+                <button 
+                  onClick={() => setTheme(theme === 'light' ? 'dark' : 'light', 'customer')}
                   className="w-full flex items-center gap-3 px-4 py-3 bg-muted text-foreground rounded-xl font-bold text-sm"
                 >
-                  {theme === "light" ? <Moon size={20} /> : <Sun size={20} />}
-                  {theme === "light"
-                    ? t("common.darkMode")
-                    : t("common.lightMode")}
+                  {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
+                  {theme === 'light' ? t('common.darkMode') : t('common.lightMode')}
                 </button>
-                <button
-                  onClick={() => {
-                    setIsSidebarOpen(false);
-                    setIsQRModalOpen(true);
-                  }}
+                <button 
+                  onClick={() => { setIsSidebarOpen(false); setIsQRModalOpen(true); }}
                   className="w-full flex items-center gap-3 px-4 py-3 bg-primary text-primary-foreground rounded-xl font-bold text-sm"
                 >
                   <QrCode size={20} />
-                  {t("qr.title")}
+                  {t('qr.title')}
                 </button>
-                <button
-                  onClick={() => {
-                    setIsSidebarOpen(false);
-                    setIsSupportOpen(true);
-                  }}
+                <button 
+                  onClick={() => { setIsSidebarOpen(false); setIsSupportOpen(true); }}
                   className="w-full flex items-center gap-3 px-4 py-3 bg-muted text-foreground rounded-xl font-bold text-sm"
                 >
                   <MessageSquare size={20} />
-                  {t("auth.support")}
+                  {t('auth.support')}
                 </button>
               </div>
             </motion.aside>
@@ -543,33 +522,22 @@ export default function CustomerMenu() {
       {/* Sidebar - Desktop */}
       <aside className="hidden lg:flex w-64 bg-card border-r border-border flex-col transition-colors duration-300 overflow-y-auto no-scrollbar shrink-0">
         <div className="p-6 flex items-center gap-3">
-          <Link
-            to="/"
-            className="w-15 h-15 bg-white rounded-xl flex items-center justify-center overflow-hidden hover:scale-105 transition-transform shadow-sm"
-          >
-            <img
-              src="/cafedev_logo.png"
-              alt="Logo"
-              className="w-15 h-15 object-contain"
-            />
+          <Link to="/" className="w-10 h-10 bg-white rounded-xl flex items-center justify-center overflow-hidden hover:scale-105 transition-transform shadow-sm">
+            <img src="/cafedev_logo.png" alt="Logo" className="w-8 h-8 object-contain" />
           </Link>
-          <h1 className="font-display font-bold text-xl tracking-tight text-card-foreground">
-            {t("common.appName")}
-          </h1>
+          <h1 className="font-display font-bold text-xl tracking-tight text-card-foreground">{t('common.appName')}</h1>
         </div>
 
         <nav className="flex-1 px-4 py-4 space-y-2">
-          <p className="px-4 text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-4">
-            {t("menu.categories")}
-          </p>
+          <p className="px-4 text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-4">{t('menu.categories')}</p>
           {[
-            { id: "all", name: t("menu.all"), icon: Coffee },
-            { id: "Coffee", name: t("menu.coffee"), icon: Coffee },
-            { id: "Tea", name: t("menu.tea"), icon: Leaf },
-            { id: "Smoothie", name: t("menu.smoothie"), icon: IceCream },
-            { id: "Bakery", name: t("menu.bakery"), icon: Croissant },
-            { id: "Savory", name: t("menu.savory"), icon: Sandwich },
-          ].map((cat) => (
+            { id: 'all', name: t('menu.all'), icon: Coffee },
+            { id: 'Coffee', name: t('menu.coffee'), icon: Coffee },
+            { id: 'Tea', name: t('menu.tea'), icon: Leaf },
+            { id: 'Smoothie', name: t('menu.smoothie'), icon: IceCream },
+            { id: 'Bakery', name: t('menu.bakery'), icon: Croissant },
+            { id: 'Savory', name: t('menu.savory'), icon: Sandwich },
+          ].map(cat => (
             <button
               key={`desktop-sidebar-cat-${cat.id}`}
               onClick={() => {
@@ -577,9 +545,9 @@ export default function CustomerMenu() {
               }}
               className={cn(
                 "w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200",
-                activeCategory === cat.id
-                  ? "bg-primary text-primary-foreground font-semibold"
-                  : "text-muted-foreground hover:bg-accent/50",
+                activeCategory === cat.id 
+                  ? "bg-primary text-primary-foreground font-semibold" 
+                  : "text-muted-foreground hover:bg-accent/50"
               )}
             >
               <cat.icon size={20} />
@@ -589,57 +557,38 @@ export default function CustomerMenu() {
         </nav>
 
         <div className="p-4 space-y-4">
-          <div
+          <div 
             onClick={() => setIsRewardsModalOpen(true)}
             className="bg-muted p-4 rounded-xl relative overflow-hidden cursor-pointer hover:shadow-md transition-shadow group min-h-[100px] flex flex-col justify-center"
           >
             <div className="relative z-10">
-              <ShoppingBag
-                className="text-primary mb-2 group-hover:scale-110 transition-transform"
-                size={24}
-              />
-              <p className="font-bold text-sm mb-1 text-foreground">
-                {t("rewards.title")}
-              </p>
-              <p className="text-[11px] text-muted-foreground leading-relaxed">
-                {t("rewards.subtitle")}
-              </p>
+              <ShoppingBag className="text-primary mb-2 group-hover:scale-110 transition-transform" size={24} />
+              <p className="font-bold text-sm mb-1 text-foreground">{t('rewards.title')}</p>
+              <p className="text-[11px] text-muted-foreground leading-relaxed">{t('rewards.subtitle')}</p>
             </div>
             <div className="absolute -right-4 -bottom-4 w-16 h-16 bg-primary opacity-10 rounded-full" />
           </div>
 
-          <div
+          <div 
             onClick={() => setIsQRModalOpen(true)}
             className="bg-primary p-4 rounded-2xl relative overflow-hidden cursor-pointer hover:shadow-md transition-shadow group min-h-[100px] flex flex-col justify-center"
           >
             <div className="relative z-10 text-white">
-              <QrCode
-                className="text-white mb-2 group-hover:scale-110 transition-transform"
-                size={24}
-              />
-              <p className="font-bold text-sm mb-1">{t("qr.title")}</p>
-              <p className="text-[11px] text-muted leading-relaxed">
-                {t("qr.subtitle")}
-              </p>
+              <QrCode className="text-white mb-2 group-hover:scale-110 transition-transform" size={24} />
+              <p className="font-bold text-sm mb-1">{t('qr.title')}</p>
+              <p className="text-[11px] text-muted leading-relaxed">{t('qr.subtitle')}</p>
             </div>
             <div className="absolute -right-4 -bottom-4 w-16 h-16 bg-white opacity-5 rounded-full" />
           </div>
 
-          <div
+          <div 
             onClick={() => setIsSupportOpen(true)}
             className="bg-muted p-4 rounded-xl relative overflow-hidden cursor-pointer hover:shadow-md transition-shadow group min-h-[100px] flex flex-col justify-center"
           >
             <div className="relative z-10">
-              <MessageSquare
-                className="text-primary mb-2 group-hover:scale-110 transition-transform"
-                size={24}
-              />
-              <p className="font-bold text-sm mb-1 text-foreground">
-                {t("auth.support")}
-              </p>
-              <p className="text-[11px] text-muted-foreground leading-relaxed">
-                {t("support.subtitle")}
-              </p>
+              <MessageSquare className="text-primary mb-2 group-hover:scale-110 transition-transform" size={24} />
+              <p className="font-bold text-sm mb-1 text-foreground">{t('auth.support')}</p>
+              <p className="text-[11px] text-muted-foreground leading-relaxed">{t('support.subtitle')}</p>
             </div>
             <div className="absolute -right-4 -bottom-4 w-16 h-16 bg-primary opacity-10 rounded-full" />
           </div>
@@ -658,20 +607,17 @@ export default function CustomerMenu() {
               <div className="flex flex-col lg:flex-row items-center justify-between gap-4">
                 {/* Left: Search Bar */}
                 <div className="flex items-center gap-4 w-full lg:w-auto flex-1">
-                  <button
+                  <button 
                     onClick={() => setIsSidebarOpen(true)}
                     className="lg:hidden p-2.5 hover:bg-accent rounded-xl transition-colors text-muted-foreground border border-border"
                   >
                     <LayoutDashboard size={20} />
                   </button>
                   <div className="relative flex-1 max-w-md group">
-                    <Search
-                      className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground group-focus-within:text-primary transition-colors"
-                      size={16}
-                    />
+                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground group-focus-within:text-primary transition-colors" size={16} />
                     <input
                       type="text"
-                      placeholder={t("menu.search")}
+                      placeholder={t('menu.search')}
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       className="w-full pl-11 pr-4 py-2.5 bg-card border border-border focus:border-primary/50 rounded-2xl focus:ring-4 focus:ring-primary/5 transition-all text-sm text-foreground placeholder:text-muted-foreground/60 font-medium"
@@ -683,7 +629,7 @@ export default function CustomerMenu() {
                 <div className="flex items-center justify-end w-full lg:w-auto gap-2 sm:gap-4">
                   {/* Branch Selector - Refined as a Cohesive Button */}
                   {currentLocation && (
-                    <Link
+                    <Link 
                       to="/locations"
                       className="flex items-center gap-3 px-3 py-1.5 hover:bg-accent/30 rounded-2xl transition-all border border-border group"
                     >
@@ -691,18 +637,10 @@ export default function CustomerMenu() {
                         <Coffee size={14} />
                       </div>
                       <div className="flex flex-col text-left pr-2">
-                        <span className="text-[9px] font-black text-muted-foreground uppercase tracking-[0.15em] leading-none mb-1">
-                          {t("menu.currentBranch")}
-                        </span>
+                        <span className="text-[9px] font-black text-muted-foreground uppercase tracking-[0.15em] leading-none mb-1">{t('menu.currentBranch')}</span>
                         <div className="flex items-center gap-1">
-                          <span className="text-xs font-bold text-foreground leading-none">
-                            {currentLocation.name}
-                          </span>
-                          {!tableId && (
-                            <span className="text-[10px] text-primary font-bold ml-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                              Change
-                            </span>
-                          )}
+                          <span className="text-xs font-bold text-foreground leading-none">{currentLocation.name}</span>
+                          {!tableId && <span className="text-[10px] text-primary font-bold ml-1 opacity-0 group-hover:opacity-100 transition-opacity">Change</span>}
                         </div>
                       </div>
                     </Link>
@@ -711,7 +649,7 @@ export default function CustomerMenu() {
                   <div className="h-8 w-px bg-border hidden sm:block mx-1" />
 
                   <div className="flex items-center gap-1.5">
-                    <button
+                    <button 
                       onClick={() => setIsCartOpen(true)}
                       className="xl:hidden relative p-2.5 hover:bg-accent rounded-xl text-muted-foreground transition-colors border border-transparent hover:border-border"
                     >
@@ -722,40 +660,22 @@ export default function CustomerMenu() {
                         </span>
                       )}
                     </button>
-
+                    
                     <div className="flex items-center bg-muted/50 p-1 rounded-xl border border-border">
-                      <button
-                        onClick={() =>
-                          setTheme(
-                            theme === "light" ? "dark" : "light",
-                            "customer",
-                          )
-                        }
+                      <button 
+                        onClick={() => setTheme(theme === 'light' ? 'dark' : 'light', 'customer')}
                         className="p-1.5 hover:bg-background hover:shadow-sm rounded-lg transition-all text-muted-foreground hover:text-foreground"
-                        title={
-                          theme === "light"
-                            ? "Switch to Dark Mode"
-                            : "Switch to Light Mode"
-                        }
+                        title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
                       >
-                        {theme === "light" ? (
-                          <Moon size={15} />
-                        ) : (
-                          <Sun size={15} />
-                        )}
+                        {theme === 'light' ? <Moon size={15} /> : <Sun size={15} />}
                       </button>
-                      <button
-                        onClick={() =>
-                          setLanguage(language === "en" ? "km" : "en")
-                        }
+                      <button 
+                        onClick={() => setLanguage(language === 'en' ? 'km' : 'en')}
                         className="p-1.5 hover:bg-background hover:shadow-sm rounded-lg transition-all flex items-center gap-1.5 text-muted-foreground hover:text-foreground group"
                       >
-                        <Globe
-                          size={15}
-                          className="group-hover:text-primary transition-colors"
-                        />
+                        <Globe size={15} className="group-hover:text-primary transition-colors" />
                         <span className="text-[10px] font-black uppercase tracking-widest leading-none">
-                          {language === "en" ? "EN" : "KM"}
+                          {language === 'en' ? 'EN' : 'KM'}
                         </span>
                       </button>
                     </div>
@@ -765,43 +685,31 @@ export default function CustomerMenu() {
 
                   {!isAuthenticated ? (
                     <div className="flex items-center gap-2">
-                      <Link
-                        to="/login"
+                      <Link 
+                        to="/login" 
                         className="px-5 py-2.5 text-xs font-bold text-muted-foreground hover:text-foreground transition-all"
                       >
-                        {t("auth.login")}
+                        {t('auth.login')}
                       </Link>
-                      <Link
-                        to="/signup"
+                      <Link 
+                        to="/signup" 
                         className="px-5 py-2.5 text-xs font-bold bg-primary text-primary-foreground rounded-xl hover:opacity-90 shadow-lg shadow-primary/20 transition-all flex items-center justify-center min-w-[100px]"
                       >
-                        {t("auth.signup")}
+                        {t('auth.signup')}
                       </Link>
                     </div>
                   ) : (
                     <div className="relative" ref={profileRef}>
-                      <button
+                      <button 
                         onClick={() => setIsProfileOpen(!isProfileOpen)}
                         className="flex items-center gap-3 p-1.5 pr-3 bg-muted/30 hover:bg-muted/50 border border-border rounded-2xl transition-all group"
                       >
                         <div className="w-8 h-8 rounded-xl overflow-hidden ring-2 ring-transparent group-hover:ring-primary/20 transition-all border border-border">
-                          <img
-                            src={
-                              user?.image ||
-                              `https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.name || "Felix"}`
-                            }
-                            alt="User"
-                            className="w-full h-full object-cover"
-                            referrerPolicy="no-referrer"
-                          />
+                          <img src={user?.image || `https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.name || 'Felix'}`} alt="User" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
                         </div>
                         <div className="hidden sm:flex flex-col text-left items-start">
-                          <span className="text-[9px] font-black text-muted-foreground uppercase tracking-widest leading-none mb-1">
-                            Account
-                          </span>
-                          <span className="text-xs font-bold text-foreground leading-none truncate max-w-[80px]">
-                            {user?.name}
-                          </span>
+                          <span className="text-[9px] font-black text-muted-foreground uppercase tracking-widest leading-none mb-1">Account</span>
+                          <span className="text-xs font-bold text-foreground leading-none truncate max-w-[80px]">{user?.name}</span>
                         </div>
                       </button>
 
@@ -814,58 +722,40 @@ export default function CustomerMenu() {
                             className="absolute right-0 mt-3 w-64 bg-card rounded-2xl shadow-2xl border border-border overflow-hidden z-50 transition-colors duration-300"
                           >
                             <div className="p-5 border-b border-border bg-muted/30">
-                              <p className="text-sm font-bold text-foreground">
-                                {user?.name}
-                              </p>
-                              <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest mt-1 truncate">
-                                {user?.email}
-                              </p>
+                              <p className="text-sm font-bold text-foreground">{user?.name}</p>
+                              <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest mt-1 truncate">{user?.email}</p>
                             </div>
                             <div className="p-2">
-                              <button
-                                onClick={() => {
-                                  navigate("/profile");
-                                  setIsProfileOpen(false);
-                                }}
+                              <button 
+                                onClick={() => { navigate('/profile'); setIsProfileOpen(false); }}
                                 className="w-full flex items-center gap-3 px-4 py-2.5 text-xs font-bold text-muted-foreground hover:bg-accent/50 hover:text-foreground rounded-xl transition-all"
                               >
                                 <User size={16} />
-                                {t("settings.profile")}
+                                {t('settings.profile')}
                               </button>
-                              <button
-                                onClick={() => {
-                                  navigate("/order-status");
-                                  setIsProfileOpen(false);
-                                }}
+                              <button 
+                                onClick={() => { navigate('/order-status'); setIsProfileOpen(false); }}
                                 className="w-full flex items-center gap-3 px-4 py-2.5 text-xs font-bold text-muted-foreground hover:bg-accent/50 hover:text-foreground rounded-xl transition-all"
                               >
                                 <History size={16} />
-                                {t("auth.myOrders")}
+                                {t('auth.myOrders')}
                               </button>
-                              {(user?.role === "admin" ||
-                                user?.role === "manager") && (
-                                <button
-                                  onClick={() => {
-                                    navigate("/admin");
-                                    setIsProfileOpen(false);
-                                  }}
+                              {(user?.role === 'admin' || user?.role === 'manager') && (
+                                <button 
+                                  onClick={() => { navigate('/admin'); setIsProfileOpen(false); }}
                                   className="w-full flex items-center gap-3 px-4 py-2.5 text-xs font-bold text-muted-foreground hover:bg-accent/50 hover:text-foreground rounded-xl transition-all"
                                 >
                                   <LayoutDashboard size={16} />
-                                  {t("auth.adminDashboard")}
+                                  {t('auth.adminDashboard')}
                                 </button>
                               )}
                               <div className="h-px bg-border my-2 mx-2" />
-                              <button
-                                onClick={() => {
-                                  logout();
-                                  setIsProfileOpen(false);
-                                  toast.success("Logged out successfully");
-                                }}
+                              <button 
+                                onClick={() => { logout(); setIsProfileOpen(false); toast.success("Logged out successfully"); }}
                                 className="w-full flex items-center gap-3 px-4 py-2.5 text-xs font-bold text-destructive hover:bg-destructive/10 rounded-xl transition-all"
                               >
                                 <LogOut size={16} />
-                                {t("auth.logout")}
+                                {t('auth.logout')}
                               </button>
                             </div>
                           </motion.div>
@@ -877,258 +767,197 @@ export default function CustomerMenu() {
               </div>
             </header>
 
-            {/* Mobile Categories Scroll */}
-            <div className="lg:hidden flex gap-2 overflow-x-auto pb-4 mb-4 no-scrollbar">
-              {[
-                { id: "all", name: t("menu.all"), icon: Coffee },
-                { id: "Coffee", name: t("menu.coffee"), icon: Coffee },
-                { id: "Tea", name: t("menu.tea"), icon: Leaf },
-                { id: "Smoothie", name: t("menu.smoothie"), icon: IceCream },
-                { id: "Bakery", name: t("menu.bakery"), icon: Croissant },
-                { id: "Savory", name: t("menu.savory"), icon: Sandwich },
-              ].map((cat) => (
-                <button
-                  key={`mobile-scroll-cat-${cat.id}`}
-                  onClick={() => setActiveCategory(cat.id)}
-                  className={cn(
-                    "flex items-center gap-2 px-4 py-2 rounded-full whitespace-nowrap transition-all text-xs font-bold",
-                    activeCategory === cat.id
-                      ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
-                      : "bg-card text-muted-foreground shadow-sm",
-                  )}
-                >
-                  <cat.icon size={14} />
-                  {cat.name}
-                </button>
-              ))}
-            </div>
+        {/* Mobile Categories Scroll */}
+        <div className="lg:hidden flex gap-2 overflow-x-auto pb-4 mb-4 no-scrollbar">
+          {[
+            { id: 'all', name: t('menu.all'), icon: Coffee },
+            { id: 'Coffee', name: t('menu.coffee'), icon: Coffee },
+            { id: 'Tea', name: t('menu.tea'), icon: Leaf },
+            { id: 'Smoothie', name: t('menu.smoothie'), icon: IceCream },
+            { id: 'Bakery', name: t('menu.bakery'), icon: Croissant },
+            { id: 'Savory', name: t('menu.savory'), icon: Sandwich },
+          ].map(cat => (
+            <button
+              key={`mobile-scroll-cat-${cat.id}`}
+              onClick={() => setActiveCategory(cat.id)}
+              className={cn(
+                "flex items-center gap-2 px-4 py-2 rounded-full whitespace-nowrap transition-all text-xs font-bold",
+                activeCategory === cat.id 
+                  ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20" 
+                  : "bg-card text-muted-foreground shadow-sm"
+              )}
+            >
+              <cat.icon size={14} />
+              {cat.name}
+            </button>
+          ))}
+        </div>
 
-            {/* Hero Banner */}
-            <section className="relative h-48 sm:h-60 rounded-xl overflow-hidden mb-8 group cursor-pointer">
-              <img
-                src={
-                  currentLocation?.image ||
-                  "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=1200"
-                }
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                alt={currentLocation?.name || "Cafe Shop"}
-                referrerPolicy="no-referrer"
+        {/* Hero Banner */}
+        <section className="relative h-48 sm:h-60 rounded-xl overflow-hidden mb-8 group cursor-pointer">
+          <img 
+            src={currentLocation?.image || "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=1200"} 
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            alt={currentLocation?.name || "Cafe Shop"}
+            referrerPolicy="no-referrer"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent" />
+          <div className="absolute inset-0 p-6 sm:p-8 flex flex-col justify-center max-w-lg">
+            <span className="inline-block px-2 py-0.5 bg-primary text-primary-foreground text-[8px] font-bold rounded-md mb-3 w-fit uppercase tracking-wider">{t('menu.newArrival')}</span>
+            <h2 className="text-2xl sm:text-3xl font-display font-bold text-white mb-3 leading-tight">{t('menu.title')}</h2>
+            <p className="text-gray-200 text-xs sm:text-sm line-clamp-2">{t('menu.subtitle')}</p>
+          </div>
+        </section>
+
+        {/* Coffee Section */}
+        <section className="mb-10">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-xl font-display font-bold text-card-foreground">{t('menu.coffee')}</h3>
+            <button 
+              onClick={() => { setActiveCategory('Coffee'); }}
+              className="text-primary text-xs font-semibold hover:underline"
+            >
+              {t('menu.seeAll')}
+            </button>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
+            {filteredItems.filter(i => i.category === 'Coffee').map((item, idx) => (
+              <ItemCard 
+                key={`coffee-${item.id || (item as any)._id || idx}-${idx}`} 
+                item={item} 
+                onAdd={() => setCustomizingItem(item)} 
+                activePromo={getActivePromotion(item)}
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent" />
-              <div className="absolute inset-0 p-6 sm:p-8 flex flex-col justify-center max-w-lg">
-                <span className="inline-block px-2 py-0.5 bg-primary text-primary-foreground text-[8px] font-bold rounded-md mb-3 w-fit uppercase tracking-wider">
-                  {t("menu.newArrival")}
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-display font-bold text-white mb-3 leading-tight">
-                  {t("menu.title")}
-                </h2>
-                <p className="text-gray-200 text-xs sm:text-sm line-clamp-2">
-                  {t("menu.subtitle")}
-                </p>
-              </div>
-            </section>
+            ))}
+          </div>
+        </section>
 
-            {/* Coffee Section */}
-            <section className="mb-10">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-xl font-display font-bold text-card-foreground">
-                  {t("menu.coffee")}
-                </h3>
-                <button
-                  onClick={() => {
-                    setActiveCategory("Coffee");
-                  }}
-                  className="text-primary text-xs font-semibold hover:underline"
-                >
-                  {t("menu.seeAll")}
-                </button>
-              </div>
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
-                {filteredItems
-                  .filter((i) => i.category === "Coffee")
-                  .map((item, idx) => (
-                    <ItemCard
-                      key={`coffee-${item.id || (item as any)._id || idx}-${idx}`}
-                      item={item}
-                      onAdd={() => setCustomizingItem(item)}
-                      activePromo={getActivePromotion(item)}
-                    />
-                  ))}
-              </div>
-            </section>
-
-            {/* Tea Section */}
-            <section className="mb-10">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-xl font-display font-bold text-card-foreground">
-                  {t("menu.tea")}
-                </h3>
-                <button
-                  onClick={() => {
-                    setActiveCategory("Tea");
-                  }}
-                  className="text-primary text-xs font-semibold hover:underline"
-                >
-                  {t("menu.seeAll")}
-                </button>
-              </div>
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
-                {filteredItems
-                  .filter((i) => i.category === "Tea")
-                  .map((item, idx) => (
-                    <ItemCard
-                      key={`tea-${item.id || (item as any)._id || idx}-${idx}`}
-                      item={item}
-                      onAdd={() => setCustomizingItem(item)}
-                      activePromo={getActivePromotion(item)}
-                    />
-                  ))}
-              </div>
-            </section>
-
-            {/* Bakery Section */}
-            <section className="mb-10">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-xl font-display font-bold text-card-foreground">
-                  {t("menu.bakery")}
-                </h3>
-                <button
-                  onClick={() => {
-                    setActiveCategory("Bakery");
-                  }}
-                  className="text-primary text-xs font-semibold hover:underline"
-                >
-                  {t("menu.seeAll")}
-                </button>
-              </div>
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
-                {filteredItems
-                  .filter((i) => i.category === "Bakery")
-                  .map((item, idx) => (
-                    <ItemCard
-                      key={`bakery-${item.id || (item as any)._id || idx}-${idx}`}
-                      item={item}
-                      onAdd={() => setCustomizingItem(item)}
-                      activePromo={getActivePromotion(item)}
-                    />
-                  ))}
-              </div>
-            </section>
-
-            {/* Savory Section */}
-            <section className="mb-10">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-xl font-display font-bold text-card-foreground">
-                  {t("menu.savory")}
-                </h3>
-                <button
-                  onClick={() => {
-                    setActiveCategory("Savory");
-                  }}
-                  className="text-primary text-xs font-semibold hover:underline"
-                >
-                  {t("menu.seeAll")}
-                </button>
-              </div>
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
-                {filteredItems
-                  .filter((i) => i.category === "Savory")
-                  .map((item, idx) => (
-                    <ItemCard
-                      key={`savory-${item.id || (item as any)._id || idx}-${idx}`}
-                      item={item}
-                      onAdd={() => setCustomizingItem(item)}
-                      activePromo={getActivePromotion(item)}
-                    />
-                  ))}
-              </div>
-            </section>
-
-            {/* Smoothie Section */}
-            <section>
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-xl font-display font-bold text-card-foreground">
-                  {t("menu.smoothie")}
-                </h3>
-                <button
-                  onClick={() => {
-                    setActiveCategory("Smoothie");
-                  }}
-                  className="text-primary text-xs font-semibold hover:underline"
-                >
-                  {t("menu.seeAll")}
-                </button>
-              </div>
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
-                {filteredItems
-                  .filter((i) => i.category === "Smoothie")
-                  .map((item, idx) => (
-                    <ItemCard
-                      key={`smoothie-${item.id || (item as any)._id || idx}-${idx}`}
-                      item={item}
-                      onAdd={() => setCustomizingItem(item)}
-                    />
-                  ))}
-              </div>
-            </section>
-
-            <AnimatePresence>
-              {customizingItem && (
-                <CustomizeModal
-                  key="customize-modal"
-                  item={customizingItem}
-                  onClose={() => setCustomizingItem(null)}
-                  onAdd={addToCart}
-                />
-              )}
-              {isQRModalOpen && (
-                <QRModal
-                  key="qr-modal"
-                  onClose={() => setIsQRModalOpen(false)}
-                />
-              )}
-              {isRewardsModalOpen && (
-                <RewardsModal
-                  key="rewards-modal"
-                  onClose={() => setIsRewardsModalOpen(false)}
-                />
-              )}
-              <SupportModal
-                key="support-modal"
-                isOpen={isSupportOpen}
-                onClose={() => setIsSupportOpen(false)}
+        {/* Tea Section */}
+        <section className="mb-10">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-xl font-display font-bold text-card-foreground">{t('menu.tea')}</h3>
+            <button 
+              onClick={() => { setActiveCategory('Tea'); }}
+              className="text-primary text-xs font-semibold hover:underline"
+            >
+              {t('menu.seeAll')}
+            </button>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
+            {filteredItems.filter(i => i.category === 'Tea').map((item, idx) => (
+              <ItemCard 
+                key={`tea-${item.id || (item as any)._id || idx}-${idx}`} 
+                item={item} 
+                onAdd={() => setCustomizingItem(item)} 
+                activePromo={getActivePromotion(item)}
               />
-            </AnimatePresence>
+            ))}
+          </div>
+        </section>
+
+        {/* Bakery Section */}
+        <section className="mb-10">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-xl font-display font-bold text-card-foreground">{t('menu.bakery')}</h3>
+            <button 
+              onClick={() => { setActiveCategory('Bakery'); }}
+              className="text-primary text-xs font-semibold hover:underline"
+            >
+              {t('menu.seeAll')}
+            </button>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
+            {filteredItems.filter(i => i.category === 'Bakery').map((item, idx) => (
+              <ItemCard 
+                key={`bakery-${item.id || (item as any)._id || idx}-${idx}`} 
+                item={item} 
+                onAdd={() => setCustomizingItem(item)} 
+                activePromo={getActivePromotion(item)}
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* Savory Section */}
+        <section className="mb-10">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-xl font-display font-bold text-card-foreground">{t('menu.savory')}</h3>
+            <button 
+              onClick={() => { setActiveCategory('Savory'); }}
+              className="text-primary text-xs font-semibold hover:underline"
+            >
+              {t('menu.seeAll')}
+            </button>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
+            {filteredItems.filter(i => i.category === 'Savory').map((item, idx) => (
+              <ItemCard 
+                key={`savory-${item.id || (item as any)._id || idx}-${idx}`} 
+                item={item} 
+                onAdd={() => setCustomizingItem(item)} 
+                activePromo={getActivePromotion(item)}
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* Smoothie Section */}
+        <section>
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-xl font-display font-bold text-card-foreground">{t('menu.smoothie')}</h3>
+            <button 
+              onClick={() => { setActiveCategory('Smoothie'); }}
+              className="text-primary text-xs font-semibold hover:underline"
+            >
+              {t('menu.seeAll')}
+            </button>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
+            {filteredItems.filter(i => i.category === 'Smoothie').map((item, idx) => (
+              <ItemCard key={`smoothie-${item.id || (item as any)._id || idx}-${idx}`} item={item} onAdd={() => setCustomizingItem(item)} />
+            ))}
+          </div>
+        </section>
+
+
+        <AnimatePresence>
+          {customizingItem && (
+            <CustomizeModal 
+              key="customize-modal"
+              item={customizingItem} 
+              onClose={() => setCustomizingItem(null)} 
+              onAdd={addToCart}
+            />
+          )}
+          {isQRModalOpen && (
+            <QRModal key="qr-modal" onClose={() => setIsQRModalOpen(false)} />
+          )}
+          {isRewardsModalOpen && (
+            <RewardsModal key="rewards-modal" onClose={() => setIsRewardsModalOpen(false)} />
+          )}
+          <SupportModal key="support-modal" isOpen={isSupportOpen} onClose={() => setIsSupportOpen(false)} />
+        </AnimatePresence>
           </>
         )}
       </main>
 
       {/* Cart Sidebar - Desktop */}
       <aside className="hidden xl:flex w-[400px] bg-card border-l border-border flex-col z-30 transition-colors duration-300 shrink-0">
-        <CartContent
-          cart={cart}
-          updateQuantity={updateQuantity}
-          removeFromCart={removeFromCart}
-          subtotal={subtotal}
-          tax={tax}
-          total={total}
-          t={t}
-          navigate={navigate}
-        />
+        <CartContent cart={cart} updateQuantity={updateQuantity} removeFromCart={removeFromCart} subtotal={subtotal} tax={tax} total={total} t={t} navigate={navigate} />
       </aside>
 
       {/* Cart Drawer - Mobile */}
       <AnimatePresence>
         {isCartOpen && (
           <>
-            <motion.div
+            <motion.div 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsCartOpen(false)}
               className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[60] xl:hidden"
             />
-            <motion.aside
+            <motion.aside 
               initial={{ x: 400 }}
               animate={{ x: 0 }}
               exit={{ x: 400 }}
@@ -1136,26 +965,12 @@ export default function CustomerMenu() {
               className="fixed inset-y-0 right-0 w-full sm:w-[400px] bg-card z-[70] flex flex-col shadow-2xl xl:hidden border-l border-border"
             >
               <div className="p-6 border-b border-border flex items-center justify-between">
-                <h2 className="text-xl font-display font-bold text-card-foreground">
-                  {t("cart.title")}
-                </h2>
-                <button
-                  onClick={() => setIsCartOpen(false)}
-                  className="p-2 hover:bg-accent/50 rounded-full"
-                >
+                <h2 className="text-xl font-display font-bold text-card-foreground">{t('cart.title')}</h2>
+                <button onClick={() => setIsCartOpen(false)} className="p-2 hover:bg-accent/50 rounded-full">
                   <X size={20} className="text-muted-foreground" />
                 </button>
               </div>
-              <CartContent
-                cart={cart}
-                updateQuantity={updateQuantity}
-                removeFromCart={removeFromCart}
-                subtotal={subtotal}
-                tax={tax}
-                total={total}
-                t={t}
-                navigate={navigate}
-              />
+              <CartContent cart={cart} updateQuantity={updateQuantity} removeFromCart={removeFromCart} subtotal={subtotal} tax={tax} total={total} t={t} navigate={navigate} />
             </motion.aside>
           </>
         )}
@@ -1737,7 +1552,11 @@ function CustomizeModal({ item, onClose, onAdd }: { item: MenuItem, onClose: () 
                     onClick={() => setSelectedVariant(v)}
                     className={cn(
                       "flex-1 py-3 rounded-lg text-[10px] font-bold uppercase tracking-widest transition-all duration-200 border-2",
-                      (selectedVariant?.id === v.id || selectedVariant?.name === v.name)
+                      (selectedVariant && (
+                        (v.id && selectedVariant.id ? v.id === selectedVariant.id : false) ||
+                        ((v as any)._id && (selectedVariant as any)._id ? (v as any)._id === (selectedVariant as any)._id : false) ||
+                        (v.name === selectedVariant.name)
+                      ))
                         ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20 border-primary" 
                         : "text-muted-foreground hover:bg-card/50 hover:text-foreground border-transparent"
                     )}
