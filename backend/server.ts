@@ -31,12 +31,13 @@ import promotionRoutes from "./routes/promotionRoutes";
 import couponRoutes from "./routes/couponRoutes";
 
 import { connectDB } from "./db";
+import { PORT as CONFIG_PORT } from "./config";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 async function startServer() {
   const app = express();
-  const PORT = 3000;
+  const PORT = Number(CONFIG_PORT);
 
   app.set("trust proxy", true);
 
@@ -51,8 +52,8 @@ async function startServer() {
 
   // Middleware
   app.use(cors());
-  app.use(express.json({ limit: '100mb' }));
-  app.use(express.urlencoded({ limit: '100mb', extended: true }));
+  app.use(express.json({ limit: "100mb" }));
+  app.use(express.urlencoded({ limit: "100mb", extended: true }));
   app.use("/uploads", express.static(uploadsDir));
 
   // API routes FIRST
