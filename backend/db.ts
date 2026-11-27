@@ -1,13 +1,32 @@
+import dns from "dns";
 import mongoose from "mongoose";
 import { MONGODB_URI } from "./config";
 
+let connectPromise: Promise<typeof mongoose> | null = null;
+
 export const connectDB = async () => {
+  if (mongoose.connection.readyState === 1) {
+    return mongoose;
+  }
+  if (connectPromise) {
+    return connectPromise;
+  }
+
   try {
-    await mongoose.connect(MONGODB_URI);
+    if (!process.env.VERCEL && MONGODB_URI.startsWith("mongodb+srv://")) {
+      dns.setServers(["8.8.8.8", "1.1.1.1"]);
+    }
+    connectPromise = mongoose.connect(MONGODB_URI);
+    await connectPromise;
     console.log("MongoDB Connected Successfully");
+    return mongoose;
   } catch (error) {
+    connectPromise = null;
     console.error("MongoDB Connection Error:", error);
-    process.exit(1);
+    if (!process.env.VERCEL) {
+      process.exit(1);
+    }
+    throw error;
   }
 };
 

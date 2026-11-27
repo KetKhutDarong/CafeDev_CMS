@@ -1,11 +1,19 @@
 import { io, Socket } from "socket.io-client";
 
-const SOCKET_URL = window.location.origin;
+const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || window.location.origin;
 
 let socket: Socket | null = null;
 
 export const initiateSocketConnection = (room?: string) => {
-	socket = io(SOCKET_URL);
+	// Avoid infinite reconnect loops on serverless hosts (e.g. Vercel) where WebSockets aren't persistent
+	const isVercelHost = window.location.hostname.endsWith(".vercel.app") && !import.meta.env.VITE_SOCKET_URL;
+	if (isVercelHost) {
+		return null;
+	}
+	socket = io(SOCKET_URL, {
+		reconnectionAttempts: 3,
+		timeout: 5000,
+	});
 	console.log(`Connecting socket...`);
 	if (room && socket) socket.emit("join-room", room);
     return socket;

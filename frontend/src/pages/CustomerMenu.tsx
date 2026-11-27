@@ -223,7 +223,7 @@ export default function CustomerMenu() {
   const { tableId } = useParams();
   const { user, logout, isAuthenticated } = useAuth();
   const { language, setLanguage, t } = useLanguage();
-  const { currentLocation, setCurrentLocation, locations } = useLocation();
+  const { currentLocation, setCurrentLocation, locations, isLoading: isLocationLoading } = useLocation();
   const { themes, setTheme } = useTheme();
   const theme = themes['customer'];
   const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
@@ -232,46 +232,56 @@ export default function CustomerMenu() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
 
-  const fetchMenuItems = async () => {
-    setLoading(true);
-    try {
-      let locationId = null;
-      
-      if (tableId) {
-        try {
-          const tableRes = await api.get(`/tables/${tableId}`);
-          locationId = tableRes.data.locationId;
-          
-          if (locationId) {
-            const loc = locations.find(l => (l.id || l._id) === locationId);
-            if (loc) setCurrentLocation(loc);
-          }
-        } catch (err) {
-          console.error("Error fetching table location:", err);
-        }
-      } else if (currentLocation) {
-        locationId = currentLocation.id || currentLocation._id;
-      }
-
-      const params = locationId ? { locationId } : {};
-      const response = await api.get("/menu-items", { params });
-      if (Array.isArray(response.data) && response.data.length > 0) {
-        setMenuItems(response.data);
-      } else {
-        console.warn("Menu items response is empty or not an array, falling back to static data");
-        setMenuItems(MENU_ITEMS);
-      }
-    } catch (error: any) {
-      console.error("Error fetching menu items, falling back to static data:", error);
-      setMenuItems(MENU_ITEMS);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
+    if (isLocationLoading) return;
+    let cancelled = false;
+
+    const fetchMenuItems = async () => {
+      setLoading(true);
+      try {
+        let locationId: string | null | undefined = null;
+
+        if (tableId) {
+          try {
+            const tableRes = await api.get(`/tables/${tableId}`);
+            locationId = tableRes.data.locationId;
+
+            if (!cancelled && locationId) {
+              const loc = locations.find(l => (l.id || l._id) === locationId);
+              if (loc) setCurrentLocation(loc);
+            }
+          } catch (err) {
+            console.error("Error fetching table location:", err);
+          }
+        } else if (currentLocation) {
+          locationId = currentLocation.id || currentLocation._id;
+        }
+
+        const params = locationId ? { locationId } : {};
+        const response = await api.get("/menu-items", { params });
+        if (cancelled) return;
+
+        if (Array.isArray(response.data) && response.data.length > 0) {
+          setMenuItems(response.data);
+        } else {
+          console.warn("Menu items response is empty or not an array, falling back to static data");
+          setMenuItems(MENU_ITEMS);
+        }
+      } catch (error: any) {
+        if (cancelled) return;
+        console.error("Error fetching menu items, falling back to static data:", error);
+        setMenuItems(MENU_ITEMS);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+
     fetchMenuItems();
-  }, [currentLocation?.id, currentLocation?._id]);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isLocationLoading, tableId, currentLocation?.id, currentLocation?._id]);
 
   // Store tableId in localStorage if present in URL
   useEffect(() => {
@@ -1143,7 +1153,11 @@ function ItemCard({ item, onAdd, activePromo, ...props }: { item: MenuItem, onAd
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
           referrerPolicy="no-referrer" 
           onError={(e) => {
-            (e.target as HTMLImageElement).src = `https://picsum.photos/seed/${item.name.toLowerCase().replace(/[^a-z0-9]+/g, '')}/400/300`;
+            const img = e.target as HTMLImageElement;
+            if (!img.dataset.fallbackApplied) {
+              img.dataset.fallbackApplied = 'true';
+              img.src = 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80&w=1000';
+            }
           }}
         />
         

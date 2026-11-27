@@ -9,6 +9,20 @@ export const login = async (credentials: any) => {
   return response.data;
 };
 
+export const getDemoStatus = async (): Promise<{ enabled: boolean; roles: string[] }> => {
+  const response = await api.get("/auth/demo-status");
+  return response.data;
+};
+
+export const demoLogin = async (role: "admin" | "barista" | "customer") => {
+  const response = await api.post("/auth/demo-login", { role });
+  if (response.data.token) {
+    localStorage.setItem("token", response.data.token);
+    localStorage.setItem("user", JSON.stringify(response.data.user));
+  }
+  return response.data;
+};
+
 export const signup = async (userData: any) => {
   const response = await api.post("/auth/signup", userData);
   return response.data;

@@ -1,8 +1,8 @@
 import { useState, useEffect, type FormEvent } from "react";
-import { Mail, Lock, Eye, EyeOff, ShieldCheck, AlertCircle, Coffee, ArrowRight, Loader2, Globe } from "lucide-react";
+import { Mail, Lock, Eye, EyeOff, ShieldCheck, AlertCircle, Coffee, ArrowRight, Loader2, Globe, User as UserIcon, Shield } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
-import { login as loginService, getGoogleAuthUrl, requestEmailOTP } from "@/services/authService";
+import { login as loginService, getGoogleAuthUrl, requestEmailOTP, getDemoStatus, demoLogin as demoLoginService } from "@/services/authService";
 import { EmailVerification } from "@/components/EmailVerification";
 import { useAuth } from "@/AuthContext";
 import { useLanguage } from "@/LanguageContext";
@@ -38,14 +38,42 @@ export default function LoginPage() {
   const [twoFactorCode, setTwoFactorCode] = useState("");
   const [activeTab, setActiveTab] = useState<'login' | 'signup'>('login');
   const [isSupportOpen, setIsSupportOpen] = useState(false);
+  const [demoEnabled, setDemoEnabled] = useState(false);
+  const [demoLoadingRole, setDemoLoadingRole] = useState<string | null>(null);
   const navigate = useNavigate();
   const { login } = useAuth();
   const { language, setLanguage, t } = useLanguage();
 
   useEffect(() => {
+    getDemoStatus()
+      .then((res) => setDemoEnabled(Boolean(res?.enabled)))
+      .catch(() => setDemoEnabled(false));
+  }, []);
+
+  const handleDemoLogin = async (role: "admin" | "barista" | "customer") => {
+    setDemoLoadingRole(role);
+    setError("");
+    try {
+      const data = await demoLoginService(role);
+      handleLoginSuccess(data);
+    } catch (err: any) {
+      const errMsg = err.response?.data?.error || "Demo login failed";
+      setError(errMsg);
+      toast.error(errMsg);
+    } finally {
+      setDemoLoadingRole(null);
+    }
+  };
+
+  useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
       // Validate origin
-      if (!event.origin.endsWith('.run.app') && !event.origin.includes('localhost')) {
+      if (
+        event.origin !== window.location.origin &&
+        !event.origin.endsWith('.run.app') &&
+        !event.origin.endsWith('.vercel.app') &&
+        !event.origin.includes('localhost')
+      ) {
         return;
       }
 
@@ -59,6 +87,8 @@ export default function LoginPage() {
         
         if (["admin", "manager"].includes(userData.role)) {
           navigate("/admin");
+        } else if (userData.role === "customer") {
+          navigate("/");
         } else {
           // If staff has admin permissions but no order permission, send to admin dashboard
           const perms = userData.permissions || {};
@@ -71,8 +101,8 @@ export default function LoginPage() {
           } else if (perms.manageOrders === true) {
             navigate("/staff");
           } else {
-            // If they have NO special permissions, send them to profile
-            navigate("/profile");
+            // If they have NO special permissions, send them to menu
+            navigate("/");
           }
         }
       } else if (event.data?.type === 'OAUTH_AUTH_ERROR') {
@@ -133,6 +163,8 @@ export default function LoginPage() {
     
     if (["admin", "manager"].includes(data.user.role)) {
       navigate("/admin");
+    } else if (data.user.role === "customer") {
+      navigate("/");
     } else {
       const perms = data.user.permissions || {};
       const hasAdminPerms = Object.entries(perms).some(([key, val]) => 
@@ -144,7 +176,7 @@ export default function LoginPage() {
       } else if (perms.manageOrders === true) {
         navigate("/staff");
       } else {
-        navigate("/profile");
+        navigate("/");
       }
     }
   };
@@ -499,6 +531,38 @@ export default function LoginPage() {
                     Apple
                   </button> */}
                 </div>
+
+                {demoEnabled && (
+                  <div className="mt-8 p-4 rounded-2xl bg-muted/30 border border-border">
+                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground text-center mb-3">
+                      Quick Demo Login
+                    </p>
+                    <div className="grid grid-cols-3 gap-2">
+                      {(
+                        [
+                          { role: "admin" as const, label: "Admin", Icon: Shield },
+                          { role: "barista" as const, label: "Barista", Icon: Coffee },
+                          { role: "customer" as const, label: "Customer", Icon: UserIcon },
+                        ]
+                      ).map(({ role, label, Icon }) => (
+                        <button
+                          key={role}
+                          type="button"
+                          disabled={demoLoadingRole !== null || isLoading}
+                          onClick={() => handleDemoLogin(role)}
+                          className="flex flex-col items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl border border-border bg-card hover:bg-primary hover:text-primary-foreground hover:border-primary text-card-foreground transition-all text-[11px] font-bold disabled:opacity-50"
+                        >
+                          {demoLoadingRole === role ? (
+                            <Loader2 className="animate-spin" size={16} />
+                          ) : (
+                            <Icon size={16} />
+                          )}
+                          <span>{label}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 <div className="mt-12 text-center text-xs text-muted-foreground font-medium">
                   Don't have an account?{" "}

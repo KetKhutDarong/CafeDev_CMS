@@ -12,7 +12,7 @@ const INITIAL_MENU_ITEMS: MenuItem[] = [
     description: 'Rich espresso with a deep layer of foamed milk.',
     price: 4.50,
     category: 'Coffee',
-    image: 'https://picsum.photos/seed/cappuccino/400/300',
+    image: '/menu/cappuccino.jpg',
     status: 'Active',
     variants: [
       { id: 'v1', name: 'Hot S', price: 4.00 },
@@ -31,7 +31,7 @@ const INITIAL_MENU_ITEMS: MenuItem[] = [
     description: 'Flaky, buttery, and freshly baked every morning.',
     price: 3.00,
     category: 'Bakery',
-    image: 'https://picsum.photos/seed/croissant/400/300',
+    image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&q=80&w=1000',
     status: 'Active'
   },
   {
@@ -40,7 +40,7 @@ const INITIAL_MENU_ITEMS: MenuItem[] = [
     description: 'Premium grade matcha with cold milk served over ice.',
     price: 5.50,
     category: 'Tea',
-    image: 'https://picsum.photos/seed/matcha/400/300',
+    image: '/menu/iced-matcha-latte.jpg',
     status: 'Active',
     variants: [
       { id: 'v5', name: 'S', price: 5.00 },
@@ -54,7 +54,7 @@ const INITIAL_MENU_ITEMS: MenuItem[] = [
     description: 'Fresh mango blended with yogurt and honey.',
     price: 6.00,
     category: 'Smoothie',
-    image: 'https://picsum.photos/seed/mango/400/300',
+    image: '/menu/mango-smoothie.jpg',
     status: 'Sold Out'
   }
 ];
@@ -242,7 +242,7 @@ export default function MenuManagement() {
       descriptionKm: '',
       price: 0,
       category: 'Coffee',
-      image: 'https://picsum.photos/seed/new/400/300',
+      image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80&w=1000',
       status: 'Active',
       locationId: currentLocation?.id || currentLocation?._id,
       isPromotion: false,

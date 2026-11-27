@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_URL = "/api";
+const API_URL = import.meta.env.VITE_API_URL || "/api";
 
 const api = axios.create({
   baseURL: API_URL,
@@ -11,7 +11,12 @@ api.interceptors.request.use((config) => {
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
     console.debug(`[API] Token found and added to request: ${config.url}`);
-  } else if (config.url && !config.url.includes('/auth/login')) {
+  } else if (
+    config.url &&
+    !config.url.includes('/auth/login') &&
+    !config.url.includes('/auth/demo-status') &&
+    !config.url.includes('/auth/demo-login')
+  ) {
     // Only warn if token is missing for non-login requests
     console.warn(`[API] No token found for request to: ${config.url}`);
   }

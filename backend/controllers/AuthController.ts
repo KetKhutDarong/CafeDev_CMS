@@ -20,6 +20,60 @@ const googleClient = new OAuth2Client(
   process.env.GOOGLE_CLIENT_SECRET
 );
 
+const DEMO_ACCOUNTS: Record<string, string> = {
+  admin: "demo.admin@cafedev.com",
+  barista: "demo.barista@cafedev.com",
+  customer: "demo.customer@cafedev.com",
+};
+const DEMO_EMAILS = new Set(Object.values(DEMO_ACCOUNTS));
+const isDemoModeEnabled = () => process.env.DEMO_MODE === "true";
+
+export const getDemoStatus = async (_req: Request, res: Response) => {
+  const enabled = isDemoModeEnabled();
+  res.json({
+    enabled,
+    roles: enabled ? ["admin", "barista", "customer"] : [],
+  });
+};
+
+export const demoLogin = async (req: Request, res: Response) => {
+  try {
+    if (!isDemoModeEnabled()) {
+      return res.status(403).json({ error: "Demo mode is disabled" });
+    }
+
+    const role = String(req.body.role || "").toLowerCase().trim();
+    const email = DEMO_ACCOUNTS[role];
+    if (!email) {
+      return res.status(400).json({ error: "Invalid demo role. Use admin, barista, or customer." });
+    }
+
+    const user = await User.findOne({ email }).lean();
+    if (!user) {
+      return res.status(404).json({ error: `Demo ${role} account is not seeded yet.` });
+    }
+
+    const token = jwt.sign({ id: user._id.toString() }, JWT_SECRET, {
+      expiresIn: "7d",
+    });
+
+    await User.findByIdAndUpdate(user._id, { lastVisit: new Date() });
+
+    const { password: _, twoFactorSecret: __, backupCodes: ___, ...userWithoutSecrets } = user as any;
+
+    res.json({
+      user: {
+        ...userWithoutSecrets,
+        id: user._id.toString(),
+      },
+      token,
+    });
+  } catch (error: any) {
+    console.error("[DemoLogin] Error:", error);
+    res.status(500).json({ error: error.message });
+  }
+};
+
 export const requestEmailOTP = async (req: any, res: Response) => {
   try {
     const email = req.body.email?.toLowerCase().trim();
@@ -588,6 +642,9 @@ export const setup2FA = async (req: any, res: Response) => {
   try {
     const user = await User.findById(req.user.id);
     if (!user) return res.status(404).json({ error: "User not found" });
+    if (DEMO_EMAILS.has(user.email?.toLowerCase())) {
+      return res.status(403).json({ error: "2FA cannot be enabled on demo accounts" });
+    }
 
     // Generate a new secret if not already set or if forcing re-setup
     const secret = authenticator.generateSecret();
@@ -722,6 +779,10 @@ export const changePassword = async (req: any, res: Response) => {
   try {
     const { currentPassword, newPassword } = req.body;
     const user = await db.findById("users", req.user.id);
+
+    if (user && DEMO_EMAILS.has(user.email?.toLowerCase())) {
+      return res.status(403).json({ error: "Password cannot be changed on demo accounts" });
+    }
 
     if (!user || !(await bcrypt.compare(currentPassword, user.password))) {
       return res.status(400).json({ error: "Invalid current password" });

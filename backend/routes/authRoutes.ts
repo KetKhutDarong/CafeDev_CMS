@@ -1,10 +1,12 @@
 import express from "express";
-import { login, logout, changePassword, signup, getProfile, updateProfile, redeemPoints, getGoogleAuthUrl, googleCallback, requestEmailOTP, verifyEmailOTP, requestPasswordResetOTP, verifyPasswordResetOTP, resetPassword, setup2FA, verifyAndEnable2FA, disable2FA, verifyLogin2FA } from "../controllers/AuthController";
+import { login, logout, changePassword, signup, getProfile, updateProfile, redeemPoints, getGoogleAuthUrl, googleCallback, requestEmailOTP, verifyEmailOTP, requestPasswordResetOTP, verifyPasswordResetOTP, resetPassword, setup2FA, verifyAndEnable2FA, disable2FA, verifyLogin2FA, getDemoStatus, demoLogin } from "../controllers/AuthController";
 import { upload, uploadFile } from "../controllers/UploadController";
 import { authenticate } from "../middleware/authMiddleware";
 
 const router = express.Router();
 
+router.get("/demo-status", getDemoStatus);
+router.post("/demo-login", demoLogin);
 router.post("/signup", signup);
 router.post("/login", login);
 router.post("/logout", logout);
