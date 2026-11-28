@@ -1,80 +1,45 @@
-var __create = Object.create;
-var __defProp = Object.defineProperty;
-var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-var __getOwnPropNames = Object.getOwnPropertyNames;
-var __getProtoOf = Object.getPrototypeOf;
-var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __export = (target, all) => {
-  for (var name in all)
-    __defProp(target, name, { get: all[name], enumerable: true });
-};
-var __copyProps = (to, from, except, desc) => {
-  if (from && typeof from === "object" || typeof from === "function") {
-    for (let key of __getOwnPropNames(from))
-      if (!__hasOwnProp.call(to, key) && key !== except)
-        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
-  }
-  return to;
-};
-var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
-  // If the importer is in node compatibility mode or this is not an ESM
-  // file that has been converted to a CommonJS file using a Babel-
-  // compatible transform (i.e. "__esModule" has not been set), then set
-  // "default" to the CommonJS "module.exports" for node compatibility.
-  isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
-  mod
-));
-var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
-
 // backend/app.ts
-var app_exports = {};
-__export(app_exports, {
-  app: () => app,
-  createApp: () => createApp,
-  default: () => app_default
-});
-module.exports = __toCommonJS(app_exports);
-var import_dotenv2 = __toESM(require("dotenv"), 1);
-var import_express19 = __toESM(require("express"), 1);
-var import_path = __toESM(require("path"), 1);
-var import_fs = __toESM(require("fs"), 1);
-var import_cors = __toESM(require("cors"), 1);
+import dotenv2 from "dotenv";
+import express18 from "express";
+import path from "path";
+import fs from "fs";
+import cors from "cors";
 
 // backend/routes/authRoutes.ts
-var import_express = __toESM(require("express"), 1);
+import express from "express";
 
 // backend/config.ts
-var import_dotenv = __toESM(require("dotenv"), 1);
-import_dotenv.default.config();
+import dotenv from "dotenv";
+dotenv.config();
 var JWT_SECRET = process.env.JWT_SECRET || "default_secret";
 var MONGODB_URI = process.env.MONGODB_URI || "mongodb://localhost:27017/cafe-management";
 var PORT = process.env.PORT || 3e3;
 
 // backend/controllers/AuthController.ts
-var import_jsonwebtoken = __toESM(require("jsonwebtoken"), 1);
-var import_bcryptjs = __toESM(require("bcryptjs"), 1);
-var import_google_auth_library = require("google-auth-library");
-var import_axios = __toESM(require("axios"), 1);
+import jwt from "jsonwebtoken";
+import bcrypt from "bcryptjs";
+import { OAuth2Client } from "google-auth-library";
+import axios from "axios";
 
 // backend/db.ts
-var import_dns = __toESM(require("dns"), 1);
-var import_mongoose = __toESM(require("mongoose"), 1);
+import dns from "dns";
+import mongoose from "mongoose";
 var connectPromise = null;
 var connectDB = async () => {
-  if (import_mongoose.default.connection.readyState === 1) {
-    return import_mongoose.default;
+  if (mongoose.connection.readyState === 1) {
+    return mongoose;
   }
   if (connectPromise) {
     return connectPromise;
   }
   try {
     if (!process.env.VERCEL && MONGODB_URI.startsWith("mongodb+srv://")) {
-      import_dns.default.setServers(["8.8.8.8", "1.1.1.1"]);
+      dns.setServers(["8.8.8.8", "1.1.1.1"]);
     }
-    connectPromise = import_mongoose.default.connect(MONGODB_URI);
+    connectPromise = mongoose.connect(MONGODB_URI);
     await connectPromise;
     console.log("MongoDB Connected Successfully");
-    return import_mongoose.default;
+    return mongoose;
   } catch (error) {
     connectPromise = null;
     console.error("MongoDB Connection Error:", error);
@@ -84,7 +49,7 @@ var connectDB = async () => {
     throw error;
   }
 };
-var locationSchema = new import_mongoose.default.Schema({
+var locationSchema = new mongoose.Schema({
   name: { type: String, required: true },
   address: { type: String, required: true },
   addressUrl: String,
@@ -93,12 +58,12 @@ var locationSchema = new import_mongoose.default.Schema({
   image: String,
   status: { type: String, enum: ["Active", "Inactive"], default: "Active" }
 }, { timestamps: true });
-var userSchema = new import_mongoose.default.Schema({
+var userSchema = new mongoose.Schema({
   name: { type: String, required: true },
   email: { type: String, required: true, unique: true },
   password: { type: String, required: true },
   role: { type: String, enum: ["admin", "manager", "cashier", "barista", "customer"], default: "customer" },
-  locationId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "Location" },
+  locationId: { type: mongoose.Schema.Types.ObjectId, ref: "Location" },
   image: String,
   phone: String,
   bio: String,
@@ -120,7 +85,7 @@ var userSchema = new import_mongoose.default.Schema({
     manageTables: { type: Boolean },
     manageSupport: { type: Boolean }
   },
-  locationIds: [{ type: import_mongoose.default.Schema.Types.ObjectId, ref: "Location" }],
+  locationIds: [{ type: mongoose.Schema.Types.ObjectId, ref: "Location" }],
   points: { type: Number, default: 0 },
   totalSpent: { type: Number, default: 0 },
   lastVisit: Date,
@@ -137,11 +102,11 @@ var userSchema = new import_mongoose.default.Schema({
     dailyReports: { type: Boolean, default: true }
   }
 }, { timestamps: true });
-var categorySchema = new import_mongoose.default.Schema({
+var categorySchema = new mongoose.Schema({
   name: { type: String, required: true },
   icon: String
 }, { timestamps: true });
-var menuItemSchema = new import_mongoose.default.Schema({
+var menuItemSchema = new mongoose.Schema({
   name: { type: String, required: true },
   nameKm: String,
   description: String,
@@ -149,13 +114,13 @@ var menuItemSchema = new import_mongoose.default.Schema({
   price: { type: Number, required: true },
   category: String,
   image: String,
-  locationId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "Location" },
+  locationId: { type: mongoose.Schema.Types.ObjectId, ref: "Location" },
   // Optional: if menu items are location-specific
   status: { type: String, enum: ["Active", "Sold Out"], default: "Active" },
   variants: [{ name: String, price: Number }],
   modifiers: [{ name: String, price: Number }],
   ingredients: [{
-    inventoryId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "Inventory" },
+    inventoryId: { type: mongoose.Schema.Types.ObjectId, ref: "Inventory" },
     name: String,
     quantity: Number
   }],
@@ -163,13 +128,13 @@ var menuItemSchema = new import_mongoose.default.Schema({
   promotionPrice: Number,
   promotionLabel: String
 }, { timestamps: true });
-var orderSchema = new import_mongoose.default.Schema({
+var orderSchema = new mongoose.Schema({
   orderNumber: { type: String, required: true, unique: true },
-  customerId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "User" },
-  locationId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "Location" },
+  customerId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+  locationId: { type: mongoose.Schema.Types.ObjectId, ref: "Location" },
   customerName: String,
   items: [{
-    menuItem: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "MenuItem" },
+    menuItem: { type: mongoose.Schema.Types.ObjectId, ref: "MenuItem" },
     name: String,
     nameKm: String,
     quantity: Number,
@@ -190,15 +155,15 @@ var orderSchema = new import_mongoose.default.Schema({
   paymentMethod: { type: String, enum: ["Cash", "Card", "KHQR", "Gift Card"], default: "Cash" },
   type: { type: String, enum: ["Dine-in", "Takeaway"], default: "Dine-in" },
   table: String,
-  cashierId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "User" },
-  baristaId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "User" },
+  cashierId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+  baristaId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
   inventoryDeducted: { type: Boolean, default: false }
 }, { timestamps: true });
-var inventorySchema = new import_mongoose.default.Schema({
+var inventorySchema = new mongoose.Schema({
   name: { type: String, required: true },
   quantity: { type: Number, required: true },
   unit: String,
-  locationId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "Location" },
+  locationId: { type: mongoose.Schema.Types.ObjectId, ref: "Location" },
   threshold: { type: Number, default: 10 },
   maxQuantity: { type: Number, default: 100 },
   sku: String,
@@ -207,55 +172,55 @@ var inventorySchema = new import_mongoose.default.Schema({
   lastRestocked: Date,
   supplier: String
 }, { timestamps: true });
-var inventoryLogSchema = new import_mongoose.default.Schema({
-  inventoryId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "Inventory" },
+var inventoryLogSchema = new mongoose.Schema({
+  inventoryId: { type: mongoose.Schema.Types.ObjectId, ref: "Inventory" },
   itemName: String,
   amount: Number,
   previousQuantity: Number,
   newQuantity: Number,
   type: { type: String, enum: ["in", "out"] },
   reason: String,
-  locationId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "Location" },
-  orderId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "Order" },
-  userId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "User" },
+  locationId: { type: mongoose.Schema.Types.ObjectId, ref: "Location" },
+  orderId: { type: mongoose.Schema.Types.ObjectId, ref: "Order" },
+  userId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
   userName: String
 }, { timestamps: true });
-var customerSchema = new import_mongoose.default.Schema({
+var customerSchema = new mongoose.Schema({
   name: { type: String, required: true },
   email: { type: String, required: true, unique: true },
   phone: String,
-  locationId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "Location" },
-  locationIds: [{ type: import_mongoose.default.Schema.Types.ObjectId, ref: "Location" }],
+  locationId: { type: mongoose.Schema.Types.ObjectId, ref: "Location" },
+  locationIds: [{ type: mongoose.Schema.Types.ObjectId, ref: "Location" }],
   points: { type: Number, default: 0 },
   totalSpent: { type: Number, default: 0 },
   lastVisit: Date,
   membershipLevel: { type: String, enum: ["Bronze", "Silver", "Gold", "Platinum"], default: "Bronze" }
 }, { timestamps: true });
-var tableSchema = new import_mongoose.default.Schema({
+var tableSchema = new mongoose.Schema({
   number: { type: String, required: true },
-  locationId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "Location" },
+  locationId: { type: mongoose.Schema.Types.ObjectId, ref: "Location" },
   capacity: { type: Number, required: true },
   status: { type: String, enum: ["Available", "Occupied", "Reserved", "Cleaning"], default: "Available" },
-  currentOrderId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "Order" }
+  currentOrderId: { type: mongoose.Schema.Types.ObjectId, ref: "Order" }
 }, { timestamps: true });
 tableSchema.index({ number: 1, locationId: 1 }, { unique: true });
-var settingsSchema = new import_mongoose.default.Schema({
+var settingsSchema = new mongoose.Schema({
   key: { type: String, required: true, unique: true },
-  value: { type: import_mongoose.default.Schema.Types.Mixed, required: true }
+  value: { type: mongoose.Schema.Types.Mixed, required: true }
 }, { timestamps: true });
-var redemptionSchema = new import_mongoose.default.Schema({
-  userId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "User", required: true },
+var redemptionSchema = new mongoose.Schema({
+  userId: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
   userName: String,
-  locationId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "Location" },
+  locationId: { type: mongoose.Schema.Types.ObjectId, ref: "Location" },
   rewardName: { type: String, required: true },
   cost: { type: Number, required: true },
   status: { type: String, enum: ["Pending", "Claimed", "Cancelled"], default: "Pending" },
   redeemedAt: { type: Date, default: Date.now },
   claimedAt: Date
 }, { timestamps: true });
-var notificationSchema = new import_mongoose.default.Schema({
-  userId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "User" },
-  locationId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "Location" },
+var notificationSchema = new mongoose.Schema({
+  userId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+  locationId: { type: mongoose.Schema.Types.ObjectId, ref: "Location" },
   title: { type: String, required: true },
   message: { type: String, required: true },
   type: { type: String, enum: ["info", "success", "warning", "error"], default: "info" },
@@ -263,52 +228,52 @@ var notificationSchema = new import_mongoose.default.Schema({
   read: { type: Boolean, default: false },
   link: String
 }, { timestamps: true });
-var giftCardSchema = new import_mongoose.default.Schema({
+var giftCardSchema = new mongoose.Schema({
   cardNumber: { type: String, required: true, unique: true },
   pin: { type: String, required: true },
   balance: { type: Number, required: true, default: 0 },
   status: { type: String, enum: ["Active", "Inactive", "Expired"], default: "Active" },
   expiryDate: Date,
-  userId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "User" }
+  userId: { type: mongoose.Schema.Types.ObjectId, ref: "User" }
   // Optional: link to a user
 }, { timestamps: true });
-var supportRequestSchema = new import_mongoose.default.Schema({
+var supportRequestSchema = new mongoose.Schema({
   name: { type: String, required: true },
   email: { type: String, required: true },
   subject: { type: String, required: true },
   message: { type: String, required: true },
   category: { type: String, default: "order" },
   status: { type: String, enum: ["Open", "Pending", "Resolved", "Closed"], default: "Open" },
-  userId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "User" }
+  userId: { type: mongoose.Schema.Types.ObjectId, ref: "User" }
 }, { timestamps: true });
-var feedbackSchema = new import_mongoose.default.Schema({
-  orderId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "Order" },
+var feedbackSchema = new mongoose.Schema({
+  orderId: { type: mongoose.Schema.Types.ObjectId, ref: "Order" },
   orderNumber: String,
-  customerId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "User" },
+  customerId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
   customerName: String,
-  locationId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "Location" },
+  locationId: { type: mongoose.Schema.Types.ObjectId, ref: "Location" },
   rating: { type: Number, required: true, min: 1, max: 5 },
   comment: String,
   status: { type: String, enum: ["New", "Reviewed", "Archived"], default: "New" }
 }, { timestamps: true });
-var stockTransferSchema = new import_mongoose.default.Schema({
-  fromLocationId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "Location", required: true },
-  toLocationId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "Location", required: true },
+var stockTransferSchema = new mongoose.Schema({
+  fromLocationId: { type: mongoose.Schema.Types.ObjectId, ref: "Location", required: true },
+  toLocationId: { type: mongoose.Schema.Types.ObjectId, ref: "Location", required: true },
   items: [{
-    itemId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "Inventory", required: true },
+    itemId: { type: mongoose.Schema.Types.ObjectId, ref: "Inventory", required: true },
     name: String,
     quantity: { type: Number, required: true },
     unit: String
   }],
   status: { type: String, enum: ["Requested", "Pending", "In Transit", "Completed", "Cancelled"], default: "Requested" },
-  requestedBy: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "User" },
-  approvedBy: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "User" },
+  requestedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+  approvedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
   shippedAt: Date,
   receivedAt: Date,
   reason: String,
   notes: String
 }, { timestamps: true });
-var promotionSchema = new import_mongoose.default.Schema({
+var promotionSchema = new mongoose.Schema({
   name: { type: String, required: true },
   nameKm: String,
   description: String,
@@ -324,9 +289,9 @@ var promotionSchema = new import_mongoose.default.Schema({
   endTime: String,
   // "HH:mm" format
   isActive: { type: Boolean, default: true },
-  locationId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "Location" }
+  locationId: { type: mongoose.Schema.Types.ObjectId, ref: "Location" }
 }, { timestamps: true });
-var couponSchema = new import_mongoose.default.Schema({
+var couponSchema = new mongoose.Schema({
   code: { type: String, required: true, unique: true },
   description: String,
   type: { type: String, enum: ["percentage", "fixed", "bogo", "first_order"], required: true },
@@ -339,10 +304,10 @@ var couponSchema = new import_mongoose.default.Schema({
   active: { type: Boolean, default: true },
   usageLimit: Number,
   usageCount: { type: Number, default: 0 },
-  locationId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "Location" }
+  locationId: { type: mongoose.Schema.Types.ObjectId, ref: "Location" }
 }, { timestamps: true });
-var verificationSchema = new import_mongoose.default.Schema({
-  userId: { type: import_mongoose.default.Schema.Types.ObjectId, ref: "User" },
+var verificationSchema = new mongoose.Schema({
+  userId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
   email: { type: String },
   phone: { type: String },
   otp: { type: String, required: true },
@@ -350,25 +315,25 @@ var verificationSchema = new import_mongoose.default.Schema({
   expiry: { type: Date, required: true },
   verified: { type: Boolean, default: false }
 }, { timestamps: true });
-var Location = import_mongoose.default.model("Location", locationSchema);
-var User = import_mongoose.default.model("User", userSchema);
-var Category = import_mongoose.default.model("Category", categorySchema);
-var MenuItem = import_mongoose.default.model("MenuItem", menuItemSchema);
-var Order = import_mongoose.default.model("Order", orderSchema);
-var Inventory = import_mongoose.default.model("Inventory", inventorySchema);
-var InventoryLog = import_mongoose.default.model("InventoryLog", inventoryLogSchema);
-var Customer = import_mongoose.default.model("Customer", customerSchema);
-var Table = import_mongoose.default.model("Table", tableSchema);
-var Settings = import_mongoose.default.model("Settings", settingsSchema);
-var Redemption = import_mongoose.default.model("Redemption", redemptionSchema);
-var Notification = import_mongoose.default.model("Notification", notificationSchema);
-var GiftCard = import_mongoose.default.model("GiftCard", giftCardSchema);
-var SupportRequest = import_mongoose.default.model("SupportRequest", supportRequestSchema);
-var Feedback = import_mongoose.default.model("Feedback", feedbackSchema);
-var StockTransfer = import_mongoose.default.model("StockTransfer", stockTransferSchema);
-var Promotion = import_mongoose.default.model("Promotion", promotionSchema);
-var Coupon = import_mongoose.default.model("Coupon", couponSchema);
-var Verification = import_mongoose.default.model("Verification", verificationSchema);
+var Location = mongoose.model("Location", locationSchema);
+var User = mongoose.model("User", userSchema);
+var Category = mongoose.model("Category", categorySchema);
+var MenuItem = mongoose.model("MenuItem", menuItemSchema);
+var Order = mongoose.model("Order", orderSchema);
+var Inventory = mongoose.model("Inventory", inventorySchema);
+var InventoryLog = mongoose.model("InventoryLog", inventoryLogSchema);
+var Customer = mongoose.model("Customer", customerSchema);
+var Table = mongoose.model("Table", tableSchema);
+var Settings = mongoose.model("Settings", settingsSchema);
+var Redemption = mongoose.model("Redemption", redemptionSchema);
+var Notification = mongoose.model("Notification", notificationSchema);
+var GiftCard = mongoose.model("GiftCard", giftCardSchema);
+var SupportRequest = mongoose.model("SupportRequest", supportRequestSchema);
+var Feedback = mongoose.model("Feedback", feedbackSchema);
+var StockTransfer = mongoose.model("StockTransfer", stockTransferSchema);
+var Promotion = mongoose.model("Promotion", promotionSchema);
+var Coupon = mongoose.model("Coupon", couponSchema);
+var Verification = mongoose.model("Verification", verificationSchema);
 var Database = class {
   async getCollection(name) {
     const model = this.getModel(name);
@@ -393,7 +358,7 @@ var Database = class {
   }
   async findById(name, id) {
     const model = this.getModel(name);
-    const searchId = import_mongoose.default.Types.ObjectId.isValid(id) ? id : null;
+    const searchId = mongoose.Types.ObjectId.isValid(id) ? id : null;
     if (!searchId) return null;
     const item = await model.findById(searchId).lean();
     if (!item) return null;
@@ -408,7 +373,7 @@ var Database = class {
   }
   async update(name, id, update) {
     const model = this.getModel(name);
-    const searchId = import_mongoose.default.Types.ObjectId.isValid(id) ? id : null;
+    const searchId = mongoose.Types.ObjectId.isValid(id) ? id : null;
     if (!searchId) return null;
     const item = await model.findByIdAndUpdate(searchId, update, { new: true }).lean();
     if (!item) return null;
@@ -416,7 +381,7 @@ var Database = class {
   }
   async delete(name, id) {
     const model = this.getModel(name);
-    if (!import_mongoose.default.Types.ObjectId.isValid(id)) return false;
+    if (!mongoose.Types.ObjectId.isValid(id)) return false;
     const result = await model.findByIdAndDelete(id);
     return !!result;
   }
@@ -550,7 +515,7 @@ var createNotification = async (data) => {
 };
 
 // backend/utils/emailUtils.ts
-var import_nodemailer = __toESM(require("nodemailer"), 1);
+import nodemailer from "nodemailer";
 var sendEmail = async (to, subject, html) => {
   console.log(`[Email] Attempting to send to ${to}: ${subject}`);
   const user = process.env.EMAIL_USER;
@@ -559,7 +524,7 @@ var sendEmail = async (to, subject, html) => {
     console.error("[Email Error] SMTP credentials missing in environment variables");
     return true;
   }
-  const transporter = import_nodemailer.default.createTransport({
+  const transporter = nodemailer.createTransport({
     service: "gmail",
     auth: {
       user,
@@ -611,13 +576,13 @@ var generateOTP = () => {
 };
 
 // backend/controllers/AuthController.ts
-var import_otplib = require("otplib");
-var import_qrcode = __toESM(require("qrcode"), 1);
-var authenticator = new import_otplib.TOTP({
-  crypto: new import_otplib.NobleCryptoPlugin(),
-  base32: new import_otplib.ScureBase32Plugin()
+import { TOTP, NobleCryptoPlugin, ScureBase32Plugin } from "otplib";
+import QRCode from "qrcode";
+var authenticator = new TOTP({
+  crypto: new NobleCryptoPlugin(),
+  base32: new ScureBase32Plugin()
 });
-var googleClient = new import_google_auth_library.OAuth2Client(
+var googleClient = new OAuth2Client(
   process.env.GOOGLE_CLIENT_ID,
   process.env.GOOGLE_CLIENT_SECRET
 );
@@ -649,7 +614,7 @@ var demoLogin = async (req, res) => {
     if (!user) {
       return res.status(404).json({ error: `Demo ${role} account is not seeded yet.` });
     }
-    const token = import_jsonwebtoken.default.sign({ id: user._id.toString() }, JWT_SECRET, {
+    const token = jwt.sign({ id: user._id.toString() }, JWT_SECRET, {
       expiresIn: "7d"
     });
     await User.findByIdAndUpdate(user._id, { lastVisit: /* @__PURE__ */ new Date() });
@@ -800,7 +765,7 @@ var resetPassword = async (req, res) => {
       console.log(`[ResetPassword] User ${email} not found`);
       return res.status(404).json({ error: "User not found" });
     }
-    const hashedPassword = await import_bcryptjs.default.hash(newPassword, 10);
+    const hashedPassword = await bcrypt.hash(newPassword, 10);
     console.log(`[ResetPassword] Hashed new password for ${email}. Hash length: ${hashedPassword.length}`);
     const userModel = await User.findById(user.id);
     if (!userModel) {
@@ -852,7 +817,7 @@ var verifyEmailOTP = async (req, res) => {
           category: "message",
           userId: user.id
         });
-        const token = import_jsonwebtoken.default.sign({ id: user.id }, JWT_SECRET, { expiresIn: "7d" });
+        const token = jwt.sign({ id: user.id }, JWT_SECRET, { expiresIn: "7d" });
         const { password: _, ...userWithoutPassword } = userModel.toObject();
         return res.json({
           message: "Email verified successfully!",
@@ -908,7 +873,7 @@ var googleCallback = async (req, res) => {
       code,
       redirect_uri: redirectUri
     });
-    const googleUserRes = await import_axios.default.get(
+    const googleUserRes = await axios.get(
       "https://www.googleapis.com/oauth2/v3/userinfo",
       {
         headers: {
@@ -925,7 +890,7 @@ var googleCallback = async (req, res) => {
       user = await db.insert("users", {
         name: googleUser.name,
         email,
-        password: await import_bcryptjs.default.hash(Math.random().toString(36), 10),
+        password: await bcrypt.hash(Math.random().toString(36), 10),
         role: isOwner ? "admin" : "customer",
         status: "Active",
         points: 0,
@@ -948,7 +913,7 @@ var googleCallback = async (req, res) => {
         user = { ...userModel.toObject(), id: userModel._id.toString() };
       }
     }
-    const token = import_jsonwebtoken.default.sign({ id: user.id }, JWT_SECRET, {
+    const token = jwt.sign({ id: user.id }, JWT_SECRET, {
       expiresIn: "7d"
     });
     console.log(`[GoogleAuth] Successfully authenticated user: ${email}, Role: ${user.role}, ID: ${user.id}`);
@@ -1013,7 +978,7 @@ var signup = async (req, res) => {
     if (existingUser) {
       return res.status(400).json({ error: "User already exists" });
     }
-    const hashedPassword = await import_bcryptjs.default.hash(password, 10);
+    const hashedPassword = await bcrypt.hash(password, 10);
     const user = await db.insert("users", {
       name,
       email,
@@ -1065,7 +1030,7 @@ var login = async (req, res) => {
       return res.status(401).json({ error: "Invalid login credentials" });
     }
     console.log(`[Login] User found: ${user._id}, Verified: ${user.isEmailVerified}, Status: ${user.status}`);
-    const isMatch = await import_bcryptjs.default.compare(password, user.password);
+    const isMatch = await bcrypt.compare(password, user.password);
     console.log(`[Login] Password check for ${email}: ${isMatch ? "MATCH" : "MISMATCH"} (Password provided: ${password ? "Yes" : "No"}, Hash exists: ${user.password ? "Yes" : "No"})`);
     if (!isMatch) {
       return res.status(401).json({ error: "Invalid login credentials" });
@@ -1082,7 +1047,7 @@ var login = async (req, res) => {
       return res.status(403).json({ error: "Account is disabled" });
     }
     if (user.twoFactorEnabled) {
-      const preAuthToken = import_jsonwebtoken.default.sign({ id: user._id.toString(), isPreAuth: true }, JWT_SECRET, {
+      const preAuthToken = jwt.sign({ id: user._id.toString(), isPreAuth: true }, JWT_SECRET, {
         expiresIn: "10m"
       });
       return res.json({
@@ -1090,7 +1055,7 @@ var login = async (req, res) => {
         preAuthToken
       });
     }
-    const token = import_jsonwebtoken.default.sign({ id: user._id.toString() }, JWT_SECRET, {
+    const token = jwt.sign({ id: user._id.toString() }, JWT_SECRET, {
       expiresIn: "7d"
     });
     await User.findByIdAndUpdate(user._id, { lastVisit: /* @__PURE__ */ new Date() });
@@ -1119,7 +1084,7 @@ var setup2FA = async (req, res) => {
     }
     const secret = authenticator.generateSecret();
     const uri = authenticator.toURI({ label: user.email, issuer: "CafeDev", secret });
-    const qrCodeData = await import_qrcode.default.toDataURL(uri);
+    const qrCodeData = await QRCode.toDataURL(uri);
     res.json({
       secret,
       qrCode: qrCodeData,
@@ -1140,7 +1105,7 @@ var verifyAndEnable2FA = async (req, res) => {
       return res.status(400).json({ error: "Invalid verification code" });
     }
     const backupCodes = Array.from({ length: 10 }, () => Math.random().toString(36).substring(2, 10).toUpperCase());
-    const hashedBackupCodes = await Promise.all(backupCodes.map((code) => import_bcryptjs.default.hash(code, 10)));
+    const hashedBackupCodes = await Promise.all(backupCodes.map((code) => bcrypt.hash(code, 10)));
     user.twoFactorEnabled = true;
     user.twoFactorSecret = secret;
     user.backupCodes = hashedBackupCodes;
@@ -1158,7 +1123,7 @@ var disable2FA = async (req, res) => {
     const { password } = req.body;
     const user = await User.findById(req.user.id);
     if (!user) return res.status(404).json({ error: "User not found" });
-    const isMatch = await import_bcryptjs.default.compare(password, user.password);
+    const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
       return res.status(401).json({ error: "Invalid password" });
     }
@@ -1176,7 +1141,7 @@ var verifyLogin2FA = async (req, res) => {
     const { token, preAuthToken } = req.body;
     let decoded;
     try {
-      decoded = import_jsonwebtoken.default.verify(preAuthToken, JWT_SECRET);
+      decoded = jwt.verify(preAuthToken, JWT_SECRET);
     } catch (err) {
       return res.status(401).json({ error: "Session expired, please login again" });
     }
@@ -1192,7 +1157,7 @@ var verifyLogin2FA = async (req, res) => {
     let isBackupUsed = false;
     if (!isValid && user.backupCodes && user.backupCodes.length > 0) {
       for (let i = 0; i < user.backupCodes.length; i++) {
-        const match = await import_bcryptjs.default.compare(token, user.backupCodes[i]);
+        const match = await bcrypt.compare(token, user.backupCodes[i]);
         if (match) {
           user.backupCodes.splice(i, 1);
           await user.save();
@@ -1204,7 +1169,7 @@ var verifyLogin2FA = async (req, res) => {
     if (!isValid && !isBackupUsed) {
       return res.status(400).json({ error: "Invalid verification code" });
     }
-    const authToken = import_jsonwebtoken.default.sign({ id: user._id.toString() }, JWT_SECRET, {
+    const authToken = jwt.sign({ id: user._id.toString() }, JWT_SECRET, {
       expiresIn: "7d"
     });
     const { password: _, twoFactorSecret: __, backupCodes: ___, ...userWithoutSecrets } = user.toObject();
@@ -1226,11 +1191,11 @@ var changePassword = async (req, res) => {
     if (user && DEMO_EMAILS.has(user.email?.toLowerCase())) {
       return res.status(403).json({ error: "Password cannot be changed on demo accounts" });
     }
-    if (!user || !await import_bcryptjs.default.compare(currentPassword, user.password)) {
+    if (!user || !await bcrypt.compare(currentPassword, user.password)) {
       return res.status(400).json({ error: "Invalid current password" });
     }
-    const salt = await import_bcryptjs.default.genSalt(10);
-    const hashedPassword = await import_bcryptjs.default.hash(newPassword, salt);
+    const salt = await bcrypt.genSalt(10);
+    const hashedPassword = await bcrypt.hash(newPassword, salt);
     await db.update("users", user.id, { password: hashedPassword });
     res.json({ message: "Password changed successfully" });
   } catch (error) {
@@ -1328,8 +1293,8 @@ var redeemPoints = async (req, res) => {
 };
 
 // backend/controllers/UploadController.ts
-var import_multer = __toESM(require("multer"), 1);
-var storage = import_multer.default.memoryStorage();
+import multer from "multer";
+var storage = multer.memoryStorage();
 var fileFilter = (req, file, cb) => {
   if (file.mimetype.startsWith("image/")) {
     cb(null, true);
@@ -1337,7 +1302,7 @@ var fileFilter = (req, file, cb) => {
     cb(new Error("Only images are allowed!"), false);
   }
 };
-var upload = (0, import_multer.default)({
+var upload = multer({
   storage,
   fileFilter,
   limits: { fileSize: 50 * 1024 * 1024 }
@@ -1359,7 +1324,7 @@ var uploadFile = (req, res) => {
 };
 
 // backend/middleware/authMiddleware.ts
-var import_jsonwebtoken2 = __toESM(require("jsonwebtoken"), 1);
+import jwt2 from "jsonwebtoken";
 var authenticate = async (req, res, next) => {
   try {
     const authHeader = req.header("Authorization");
@@ -1369,7 +1334,7 @@ var authenticate = async (req, res, next) => {
       throw new Error("Authentication required");
     }
     try {
-      const decoded = import_jsonwebtoken2.default.verify(token, JWT_SECRET);
+      const decoded = jwt2.verify(token, JWT_SECRET);
       const user = await db.findById("users", decoded.id);
       if (!user) {
         console.warn(`[Auth] User not found for id: ${decoded.id} in collection 'users'`);
@@ -1391,7 +1356,7 @@ var optionalAuthenticate = async (req, res, next) => {
   try {
     const token = req.header("Authorization")?.replace("Bearer ", "");
     if (token) {
-      const decoded = import_jsonwebtoken2.default.verify(token, JWT_SECRET);
+      const decoded = jwt2.verify(token, JWT_SECRET);
       const user = await db.findById("users", decoded.id);
       if (user) {
         req.user = user;
@@ -1404,7 +1369,7 @@ var optionalAuthenticate = async (req, res, next) => {
 };
 
 // backend/routes/authRoutes.ts
-var router = import_express.default.Router();
+var router = express.Router();
 router.get("/demo-status", getDemoStatus);
 router.post("/demo-login", demoLogin);
 router.post("/signup", signup);
@@ -1429,10 +1394,10 @@ router.post("/2fa/verify-login", verifyLogin2FA);
 var authRoutes_default = router;
 
 // backend/routes/userRoutes.ts
-var import_express2 = __toESM(require("express"), 1);
+import express2 from "express";
 
 // backend/controllers/UserController.ts
-var import_bcryptjs2 = __toESM(require("bcryptjs"), 1);
+import bcrypt2 from "bcryptjs";
 var getUsers = async (req, res) => {
   try {
     const { locationId } = req.query;
@@ -1449,8 +1414,8 @@ var createUser = async (req, res) => {
     const { password, ...rest } = req.body;
     const email = rest.email?.toLowerCase().trim();
     if (email) rest.email = email;
-    const salt = await import_bcryptjs2.default.genSalt(10);
-    const hashedPassword = await import_bcryptjs2.default.hash(password, salt);
+    const salt = await bcrypt2.genSalt(10);
+    const hashedPassword = await bcrypt2.hash(password, salt);
     const user = await db.insert("users", { ...rest, password: hashedPassword });
     const { password: _, ...userWithoutPassword } = user;
     res.status(201).json(userWithoutPassword);
@@ -1477,8 +1442,8 @@ var updateUser = async (req, res) => {
       updateData.email = normalizedEmail;
     }
     if (password && password.trim() !== "") {
-      const salt = await import_bcryptjs2.default.genSalt(10);
-      updateData.password = await import_bcryptjs2.default.hash(password, salt);
+      const salt = await bcrypt2.genSalt(10);
+      updateData.password = await bcrypt2.hash(password, salt);
       updateData.isEmailVerified = true;
       console.log(`[UserController] Hashed new password and verified email for user ${req.params.id}. Hash length: ${updateData.password.length}`);
     } else {
@@ -1560,7 +1525,7 @@ var checkPermission = (permissionKey) => {
 };
 
 // backend/routes/userRoutes.ts
-var router2 = import_express2.default.Router();
+var router2 = express2.Router();
 router2.use(authenticate);
 router2.use(checkPermission("manageEmployees"));
 router2.get("/", getUsers);
@@ -1570,7 +1535,7 @@ router2.delete("/:id", deleteUser);
 var userRoutes_default = router2;
 
 // backend/routes/menuRoutes.ts
-var import_express3 = __toESM(require("express"), 1);
+import express3 from "express";
 
 // backend/controllers/MenuController.ts
 var getCategories = async (req, res) => {
@@ -1673,7 +1638,7 @@ var deleteMenuItem = async (req, res) => {
 };
 
 // backend/routes/menuRoutes.ts
-var router3 = import_express3.default.Router();
+var router3 = express3.Router();
 router3.get("/", getMenuItems);
 router3.get("/categories", getCategories);
 router3.use(authenticate);
@@ -1685,7 +1650,7 @@ router3.post("/categories", createCategory);
 var menuRoutes_default = router3;
 
 // backend/routes/orderRoutes.ts
-var import_express4 = __toESM(require("express"), 1);
+import express4 from "express";
 
 // backend/utils/inventoryUtils.ts
 var deductInventoryFromOrder = async (orderId, userId, userName) => {
@@ -1756,7 +1721,7 @@ var deductInventoryFromOrder = async (orderId, userId, userName) => {
 };
 
 // backend/socket.ts
-var import_socket = require("socket.io");
+import { Server } from "socket.io";
 var io;
 var emitOrderUpdate = (order) => {
   if (!io) return;
@@ -1981,7 +1946,7 @@ var getOrderById = async (req, res) => {
 };
 
 // backend/routes/orderRoutes.ts
-var router4 = import_express4.default.Router();
+var router4 = express4.Router();
 router4.get("/", authenticate, checkPermission("manageOrders"), getOrders);
 router4.get("/my-orders", authenticate, getMyOrders);
 router4.get("/:id", optionalAuthenticate, getOrderById);
@@ -1991,7 +1956,7 @@ router4.put("/:id/payment", authenticate, checkPermission("manageOrders"), updat
 var orderRoutes_default = router4;
 
 // backend/routes/inventoryRoutes.ts
-var import_express5 = __toESM(require("express"), 1);
+import express5 from "express";
 
 // backend/controllers/InventoryController.ts
 var getInventory = async (req, res) => {
@@ -2091,7 +2056,7 @@ var getInventoryLogs = async (req, res) => {
 };
 
 // backend/routes/inventoryRoutes.ts
-var router5 = import_express5.default.Router();
+var router5 = express5.Router();
 router5.use(authenticate);
 router5.use(checkPermission("manageInventory"));
 router5.get("/", getInventory);
@@ -2103,10 +2068,10 @@ router5.delete("/:id", deleteInventoryItem);
 var inventoryRoutes_default = router5;
 
 // backend/routes/customerRoutes.ts
-var import_express6 = __toESM(require("express"), 1);
+import express6 from "express";
 
 // backend/controllers/CustomerController.ts
-var import_bcryptjs3 = __toESM(require("bcryptjs"), 1);
+import bcrypt3 from "bcryptjs";
 var getCustomers = async (req, res) => {
   try {
     const { locationId } = req.query;
@@ -2146,11 +2111,11 @@ var createCustomer = async (req, res) => {
     }
     let hashedPassword = password;
     if (password) {
-      const salt = await import_bcryptjs3.default.genSalt(10);
-      hashedPassword = await import_bcryptjs3.default.hash(password, salt);
+      const salt = await bcrypt3.genSalt(10);
+      hashedPassword = await bcrypt3.hash(password, salt);
     } else {
-      const salt = await import_bcryptjs3.default.genSalt(10);
-      hashedPassword = await import_bcryptjs3.default.hash("Password123!", salt);
+      const salt = await bcrypt3.genSalt(10);
+      hashedPassword = await bcrypt3.hash("Password123!", salt);
     }
     const customer = await db.insert("users", {
       ...rest,
@@ -2180,8 +2145,8 @@ var updateCustomer = async (req, res) => {
       updateData.email = normalizedEmail;
     }
     if (password) {
-      const salt = await import_bcryptjs3.default.genSalt(10);
-      updateData.password = await import_bcryptjs3.default.hash(password, salt);
+      const salt = await bcrypt3.genSalt(10);
+      updateData.password = await bcrypt3.hash(password, salt);
     }
     const customer = await db.update("users", req.params.id, updateData);
     if (!customer) return res.status(404).json({ error: "Customer not found" });
@@ -2225,7 +2190,7 @@ var addPoints = async (req, res) => {
 };
 
 // backend/routes/customerRoutes.ts
-var router6 = import_express6.default.Router();
+var router6 = express6.Router();
 router6.get("/", authenticate, getCustomers);
 router6.post("/", authenticate, createCustomer);
 router6.get("/:id", authenticate, getCustomerById);
@@ -2234,7 +2199,7 @@ router6.post("/:id/add-points", authenticate, addPoints);
 var customerRoutes_default = router6;
 
 // backend/routes/reportRoutes.ts
-var import_express7 = __toESM(require("express"), 1);
+import express7 from "express";
 
 // backend/controllers/ReportController.ts
 var filterOrders = (orders, query) => {
@@ -2641,7 +2606,7 @@ var seedSampleData = async (req, res) => {
 };
 
 // backend/routes/reportRoutes.ts
-var router7 = import_express7.default.Router();
+var router7 = express7.Router();
 router7.get("/sales", authenticate, checkPermission("viewReports"), getSalesReport);
 router7.get("/popular-items", authenticate, checkPermission("viewReports"), getPopularItems);
 router7.get("/staff-performance", authenticate, checkPermission("viewReports"), getStaffPerformance);
@@ -2651,7 +2616,7 @@ router7.delete("/clear", authenticate, authorize(["admin" /* ADMIN */]), clearAl
 var reportRoutes_default = router7;
 
 // backend/routes/tableRoutes.ts
-var import_express8 = __toESM(require("express"), 1);
+import express8 from "express";
 
 // backend/controllers/TableController.ts
 var getTables = async (req, res) => {
@@ -2711,7 +2676,7 @@ var getTableById = async (req, res) => {
 };
 
 // backend/routes/tableRoutes.ts
-var router8 = import_express8.default.Router();
+var router8 = express8.Router();
 router8.get("/", authenticate, getTables);
 router8.get("/:id", getTableById);
 router8.post("/", authenticate, checkPermission("manageTables"), createTable);
@@ -2720,10 +2685,10 @@ router8.delete("/:id", authenticate, checkPermission("manageTables"), deleteTabl
 var tableRoutes_default = router8;
 
 // backend/routes/settingsRoutes.ts
-var import_express9 = __toESM(require("express"), 1);
-var import_multer2 = __toESM(require("multer"), 1);
-var router9 = import_express9.default.Router();
-var storage2 = import_multer2.default.diskStorage({
+import express9 from "express";
+import multer2 from "multer";
+var router9 = express9.Router();
+var storage2 = multer2.diskStorage({
   destination: (req, file, cb) => {
     cb(null, "uploads/");
   },
@@ -2731,7 +2696,7 @@ var storage2 = import_multer2.default.diskStorage({
     cb(null, `${Date.now()}-${file.originalname}`);
   }
 });
-var upload2 = (0, import_multer2.default)({ storage: storage2 });
+var upload2 = multer2({ storage: storage2 });
 router9.post("/upload", upload2.single("image"), (req, res) => {
   if (!req.file) {
     return res.status(400).json({ error: "No file uploaded" });
@@ -2778,7 +2743,7 @@ router9.post("/", async (req, res) => {
 var settingsRoutes_default = router9;
 
 // backend/routes/redemptionRoutes.ts
-var import_express10 = __toESM(require("express"), 1);
+import express10 from "express";
 
 // backend/controllers/RedemptionController.ts
 var getRedemptions = async (req, res) => {
@@ -2811,14 +2776,14 @@ var updateRedemptionStatus = async (req, res) => {
 };
 
 // backend/routes/redemptionRoutes.ts
-var router10 = import_express10.default.Router();
+var router10 = express10.Router();
 router10.get("/", authenticate, getRedemptions);
 router10.put("/:id", authenticate, updateRedemptionStatus);
 var redemptionRoutes_default = router10;
 
 // backend/routes/notificationRoutes.ts
-var import_express11 = __toESM(require("express"), 1);
-var router11 = import_express11.default.Router();
+import express11 from "express";
+var router11 = express11.Router();
 router11.get("/", authenticate, getNotifications);
 router11.put("/read-all", authenticate, markAllAsRead);
 router11.put("/:id/read", authenticate, markAsRead);
@@ -2826,7 +2791,7 @@ router11.delete("/clear", authenticate, clearNotifications);
 var notificationRoutes_default = router11;
 
 // backend/routes/giftCardRoutes.ts
-var import_express12 = __toESM(require("express"), 1);
+import express12 from "express";
 
 // backend/controllers/GiftCardController.ts
 var getGiftCards = async (req, res) => {
@@ -2883,7 +2848,7 @@ var deleteGiftCard = async (req, res) => {
 };
 
 // backend/routes/giftCardRoutes.ts
-var router12 = import_express12.default.Router();
+var router12 = express12.Router();
 router12.post("/check-balance", checkGiftCardBalance);
 router12.get("/", authenticate, checkPermission("manageOrders"), getGiftCards);
 router12.post("/", authenticate, checkPermission("manageOrders"), createGiftCard);
@@ -2892,7 +2857,7 @@ router12.delete("/:id", authenticate, checkPermission("manageOrders"), deleteGif
 var giftCardRoutes_default = router12;
 
 // backend/routes/locationRoutes.ts
-var import_express13 = __toESM(require("express"), 1);
+import express13 from "express";
 
 // backend/controllers/LocationController.ts
 var getLocations = async (req, res) => {
@@ -2940,7 +2905,7 @@ var deleteLocation = async (req, res) => {
 };
 
 // backend/routes/locationRoutes.ts
-var router13 = import_express13.default.Router();
+var router13 = express13.Router();
 router13.get("/", getLocations);
 router13.get("/:id", getLocationById);
 router13.post("/", authenticate, authorize(["admin" /* ADMIN */]), createLocation);
@@ -2949,7 +2914,7 @@ router13.delete("/:id", authenticate, authorize(["admin" /* ADMIN */]), deleteLo
 var locationRoutes_default = router13;
 
 // backend/routes/supportRoutes.ts
-var import_express14 = __toESM(require("express"), 1);
+import express14 from "express";
 
 // backend/controllers/SupportController.ts
 var createSupportRequest = async (req, res) => {
@@ -2995,14 +2960,14 @@ var updateSupportRequestStatus = async (req, res) => {
 };
 
 // backend/routes/supportRoutes.ts
-var router14 = import_express14.default.Router();
+var router14 = express14.Router();
 router14.post("/", createSupportRequest);
 router14.get("/", authenticate, checkPermission("manageSupport"), getSupportRequests);
 router14.put("/:id/status", authenticate, checkPermission("manageSupport"), updateSupportRequestStatus);
 var supportRoutes_default = router14;
 
 // backend/routes/feedbackRoutes.ts
-var import_express15 = __toESM(require("express"), 1);
+import express15 from "express";
 
 // backend/controllers/feedbackController.ts
 var submitFeedback = async (req, res) => {
@@ -3078,7 +3043,7 @@ var getFeedbackStats = async (req, res) => {
 };
 
 // backend/routes/feedbackRoutes.ts
-var router15 = import_express15.default.Router();
+var router15 = express15.Router();
 router15.post("/", submitFeedback);
 router15.get("/", authenticate, checkPermission("manageSupport"), getAllFeedback);
 router15.get("/stats", authenticate, checkPermission("manageSupport"), getFeedbackStats);
@@ -3086,8 +3051,8 @@ router15.patch("/:id", authenticate, checkPermission("manageSupport"), updateFee
 var feedbackRoutes_default = router15;
 
 // backend/routes/stockTransferRoutes.ts
-var import_express16 = __toESM(require("express"), 1);
-var router16 = import_express16.default.Router();
+import express16 from "express";
+var router16 = express16.Router();
 router16.get("/", authenticate, checkPermission("manageInventory"), async (req, res) => {
   try {
     const { locationId } = req.query;
@@ -3204,7 +3169,7 @@ router16.patch("/:id/status", authenticate, async (req, res) => {
 var stockTransferRoutes_default = router16;
 
 // backend/routes/promotionRoutes.ts
-var import_express17 = __toESM(require("express"), 1);
+import express17 from "express";
 
 // backend/controllers/PromotionController.ts
 var PromotionController = class {
@@ -3248,7 +3213,7 @@ var PromotionController = class {
 };
 
 // backend/routes/promotionRoutes.ts
-var router17 = import_express17.default.Router();
+var router17 = express17.Router();
 router17.get("/", optionalAuthenticate, PromotionController.getAll);
 router17.post("/", authenticate, checkPermission("manageMenu"), PromotionController.create);
 router17.put("/:id", authenticate, checkPermission("manageMenu"), PromotionController.update);
@@ -3256,7 +3221,7 @@ router17.delete("/:id", authenticate, checkPermission("manageMenu"), PromotionCo
 var promotionRoutes_default = router17;
 
 // backend/routes/couponRoutes.ts
-var import_express18 = require("express");
+import { Router } from "express";
 
 // backend/controllers/CouponController.ts
 var validateCoupon = async (req, res) => {
@@ -3372,7 +3337,7 @@ var deleteCoupon = async (req, res) => {
 };
 
 // backend/routes/couponRoutes.ts
-var router18 = (0, import_express18.Router)();
+var router18 = Router();
 router18.post("/validate", authenticate, validateCoupon);
 router18.get("/", authenticate, checkPermission("manageMenu"), getCoupons);
 router18.post("/", authenticate, checkPermission("manageMenu"), createCoupon);
@@ -3381,19 +3346,19 @@ router18.delete("/:id", authenticate, checkPermission("manageMenu"), deleteCoupo
 var couponRoutes_default = router18;
 
 // backend/app.ts
-import_dotenv2.default.config();
+dotenv2.config();
 function createApp() {
-  const app2 = (0, import_express19.default)();
+  const app2 = express18();
   app2.set("trust proxy", true);
-  app2.use((0, import_cors.default)());
-  app2.use(import_express19.default.json({ limit: "50mb" }));
-  app2.use(import_express19.default.urlencoded({ limit: "50mb", extended: true }));
+  app2.use(cors());
+  app2.use(express18.json({ limit: "50mb" }));
+  app2.use(express18.urlencoded({ limit: "50mb", extended: true }));
   if (!process.env.VERCEL) {
-    const uploadsDir = import_path.default.join(process.cwd(), "uploads");
-    if (!import_fs.default.existsSync(uploadsDir)) {
-      import_fs.default.mkdirSync(uploadsDir, { recursive: true });
+    const uploadsDir = path.join(process.cwd(), "uploads");
+    if (!fs.existsSync(uploadsDir)) {
+      fs.mkdirSync(uploadsDir, { recursive: true });
     }
-    app2.use("/uploads", import_express19.default.static(uploadsDir));
+    app2.use("/uploads", express18.static(uploadsDir));
   }
   app2.get("/api/health", (_req, res) => {
     res.json({ status: "ok", env: process.env.VERCEL ? "vercel" : process.env.NODE_ENV || "development" });
@@ -3428,9 +3393,8 @@ function createApp() {
 }
 var app = createApp();
 var app_default = app;
-// Annotate the CommonJS export names for ESM import in node:
-0 && (module.exports = {
+export {
   app,
-  createApp
-});
-module.exports = module.exports.default || module.exports;
+  createApp,
+  app_default as default
+};
