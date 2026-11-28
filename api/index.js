@@ -935,7 +935,10 @@ var googleCallback = async (req, res) => {
               }, '*');
               setTimeout(function() { window.close(); }, 500);
             } else {
-              window.location.href = '/';
+              var payload = ${JSON.stringify(userData)};
+              localStorage.setItem('token', payload.token);
+              localStorage.setItem('user', JSON.stringify(payload.user));
+              window.location.href = ['admin', 'manager'].includes(payload.user.role) ? '/admin' : '/';
             }
           </script>
           <div style="font-family: sans-serif; text-align: center; padding-top: 50px;">
