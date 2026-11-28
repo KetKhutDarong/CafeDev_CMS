@@ -199,18 +199,23 @@ export default function LoginPage() {
   };
 
   const handleGoogleLogin = async () => {
+    // Open popup synchronously inside click handler so browsers don't block it after async await
+    const authWindow = window.open(
+      'about:blank',
+      'google_oauth_popup',
+      'width=600,height=700'
+    );
+
     try {
       const { url } = await getGoogleAuthUrl();
-      const authWindow = window.open(
-        url,
-        'google_oauth_popup',
-        'width=600,height=700'
-      );
-
-      if (!authWindow) {
-        toast.error('Please allow popups to login with Google');
+      if (authWindow && !authWindow.closed) {
+        authWindow.location.href = url;
+      } else {
+        // Fallback if popup was blocked by a strict browser/mobile blocker
+        window.location.href = url;
       }
     } catch (err: any) {
+      if (authWindow && !authWindow.closed) authWindow.close();
       toast.error('Failed to initiate Google login');
     }
   };

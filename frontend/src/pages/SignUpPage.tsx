@@ -43,20 +43,27 @@ export default function SignUpPage() {
 
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
-      if (!event.origin.endsWith('.run.app') && !event.origin.includes('localhost')) {
+      if (
+        event.origin !== window.location.origin &&
+        !event.origin.endsWith('.run.app') &&
+        !event.origin.endsWith('.vercel.app') &&
+        !event.origin.includes('localhost')
+      ) {
         return;
       }
 
       if (event.data?.type === 'OAUTH_AUTH_SUCCESS') {
         const { user: userData, token } = event.data.payload;
-        login(userData);
         localStorage.setItem("token", token);
         localStorage.setItem("user", JSON.stringify(userData));
+        login(userData);
         
         toast.success(`${t('auth.welcomeBack')}, ${userData.name}!`);
         
         if (["admin", "manager"].includes(userData.role)) {
           navigate("/admin");
+        } else if (userData.role === "customer") {
+          navigate("/");
         } else {
           // If staff has admin permissions but no order permission, send to admin dashboard
           const perms = userData.permissions || {};
@@ -66,8 +73,10 @@ export default function SignUpPage() {
           
           if (hasAdminPerms && perms.manageOrders === false) {
             navigate("/admin");
-          } else {
+          } else if (perms.manageOrders === true) {
             navigate("/staff");
+          } else {
+            navigate("/");
           }
         }
       } else if (event.data?.type === 'OAUTH_AUTH_ERROR') {
@@ -110,18 +119,21 @@ export default function SignUpPage() {
   };
 
   const handleGoogleLogin = async () => {
+    const authWindow = window.open(
+      'about:blank',
+      'google_oauth_popup',
+      'width=600,height=700'
+    );
+
     try {
       const { url } = await getGoogleAuthUrl();
-      const authWindow = window.open(
-        url,
-        'google_oauth_popup',
-        'width=600,height=700'
-      );
-
-      if (!authWindow) {
-        toast.error('Please allow popups to login with Google');
+      if (authWindow && !authWindow.closed) {
+        authWindow.location.href = url;
+      } else {
+        window.location.href = url;
       }
     } catch (err: any) {
+      if (authWindow && !authWindow.closed) authWindow.close();
       toast.error('Failed to initiate Google login');
     }
   };
